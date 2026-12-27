@@ -211,28 +211,28 @@
         </button>
       </div>
 
-      <!-- Tarjeta Principal: ¿Cuánto debo tener? -->
+      <!-- Tarjeta Principal: ¿Cuánto tengo? -->
       <div class="relative overflow-hidden bg-gradient-to-br from-[#131A26] via-[#131A26] to-[#0E1B33] border border-electric/35 rounded-3xl p-5 sm:p-7 shadow-xl shadow-black/40">
         <div class="absolute -right-12 -top-12 w-48 h-48 bg-electric/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-electric/15 border border-electric/30 text-electric text-xs font-semibold mb-3">
               <span class="w-1.5 h-1.5 rounded-full bg-electric animate-pulse"></span>
-              Balance real esperado
+              Balance sin ahorro
             </div>
-            <p class="text-sm text-slate-400 font-medium">¿Cuánto debo tener?</p>
+            <p class="text-sm text-slate-400 font-medium">¿Cuánto tengo?</p>
             <h2 id="kpiDeboTener" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-1">$ 0</h2>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-              Saldo base + Ahorros + Ingresos del mes − Gastos del mes
+            <p id="kpiBalanceSubtitle" class="text-xs text-slate-400 mt-2 leading-relaxed">
+              Saldo base + Ingresos del mes - Gastos del mes (sin ahorro ni por cobrar).
             </p>
           </div>
           <div class="bg-[#0B0F17]/70 border border-[#1F2A3C] rounded-2xl p-3.5 sm:min-w-[220px]">
             <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Patrimonio total</span>
-              <span class="text-emerald-400 font-medium">+ Por cobrar</span>
+              <span class="text-emerald-400 font-medium">+ Ahorrado + Me deben</span>
             </div>
             <p id="kpiPatrimonioTotal" class="text-xl font-bold text-white">$ 0</p>
-            <p id="kpiMesLabel" class="text-[11px] text-slate-500 mt-1">Incluye lo que te deben pendiente</p>
+            <p id="kpiMesLabel" class="text-[11px] text-slate-500 mt-1">¿Cuánto tengo? + Ahorrado + Me deben</p>
           </div>
         </div>
       </div>
@@ -1625,9 +1625,9 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       const pendingDebts = state.debts.filter(d => d.status === 'Pendiente');
       const totalPendingDebts = pendingDebts.reduce((s, d) => s + Number(d.amount), 0);
 
-      // Cálculo principal pedido: Saldo base + Ahorros + Ingresos del mes - Gastos del mes
-      const deboTener = (Number(state.baseBalance) || 0) + totalSavings + totalIncomesMonth - totalExpensesMonth;
-      const patrimonioTotal = deboTener + totalPendingDebts;
+      // ¿Cuánto tengo? = Saldo base + Ingresos del mes - Gastos del mes (sin ahorro ni por cobrar)
+      const cuantoTengo = (Number(state.baseBalance) || 0) + totalIncomesMonth - totalExpensesMonth;
+      const patrimonioTotal = cuantoTengo + totalSavings + totalPendingDebts;
 
       // Welcome banner si no hay nada registrado
       const isCompletelyEmpty = state.expenses.length === 0
@@ -1639,9 +1639,9 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       document.getElementById('emptyWelcomeBanner').classList.toggle('hidden', !isCompletelyEmpty);
 
       // KPIs
-      document.getElementById('kpiDeboTener').textContent = formatCOP(deboTener);
+      document.getElementById('kpiDeboTener').textContent = formatCOP(cuantoTengo);
       document.getElementById('kpiPatrimonioTotal').textContent = formatCOP(patrimonioTotal);
-      document.getElementById('kpiMesLabel').textContent = `${formatMonthLabel(selectedMonth)} · + lo que te deben`;
+      document.getElementById('kpiMesLabel').textContent = `${formatMonthLabel(selectedMonth)} · ¿Cuánto tengo? + Ahorrado + Me deben`;
 
       document.getElementById('kpiAhorrado').textContent = formatCOP(totalSavings);
       document.getElementById('kpiMeDeben').textContent = formatCOP(totalPendingDebts);
