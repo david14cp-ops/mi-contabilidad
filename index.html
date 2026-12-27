@@ -156,30 +156,34 @@
     </header>
 
     <!-- Navegación Desktop (Tabs superiores) -->
-    <nav class="hidden md:flex items-center gap-1.5 bg-[#131A26] border border-[#1F2A3C] p-1.5 rounded-2xl mb-6">
-      <button data-tab="resumen" onclick="openTab('resumen')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+    <nav class="hidden md:flex items-center gap-1 bg-[#131A26] border border-[#1F2A3C] p-1.5 rounded-2xl mb-6">
+      <button data-tab="resumen" onclick="openTab('resumen')" title="Resumen" class="nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         Resumen
       </button>
-      <button data-tab="gastos" onclick="openTab('gastos')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <button data-tab="gastos" onclick="openTab('gastos')" title="Gastos" class="nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         Gastos
       </button>
-      <button data-tab="fijos" onclick="openTab('fijos')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span class="xl:hidden">Fijos</span><span class="hidden xl:inline">Gastos fijos</span>
+      <button data-tab="fijos" onclick="openTab('fijos')" title="Gastos fijos" class="nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="xl:hidden">G. fijos</span><span class="hidden xl:inline">Gastos fijos</span>
       </button>
-      <button data-tab="ingresos" onclick="openTab('ingresos')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span class="xl:hidden">Ingresos</span><span class="hidden xl:inline">Fantasía / Ingresos</span>
+      <button data-tab="ingresosFijos" onclick="openTab('ingresosFijos')" title="Ingresos fijos" class="nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v13m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        <span class="xl:hidden">I. fijos</span><span class="hidden xl:inline">Ingresos fijos</span>
       </button>
-      <button data-tab="deudas" onclick="openTab('deudas')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      <button data-tab="ingresos" onclick="openTab('ingresos')" title="Ingresos" class="nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Ingresos
+      </button>
+      <button data-tab="deudas" onclick="openTab('deudas')" title="Me deben" class="nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
         Me deben
       </button>
-      <button data-tab="ajustes" onclick="openTab('ajustes')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span class="xl:hidden">Ahorros</span><span class="hidden xl:inline">Ahorros y Ajustes</span>
+      <button data-tab="ajustes" onclick="openTab('ajustes')" title="Ahorros y Ajustes" class="nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Ajustes
       </button>
     </nav>
 
@@ -262,6 +266,23 @@
           </div>
           <p id="kpiGastosMes" class="text-lg sm:text-xl font-bold text-rose-400">$ 0</p>
           <p id="kpiIngresosMesSub" class="text-[11px] text-slate-500 mt-1">Ingresos totales: $ 0</p>
+        </div>
+      </div>
+
+      <!-- Indicador de ingresos fijos pendientes por recibir en el mes -->
+      <div id="dashboardFixedIncomePending" class="hidden bg-gradient-to-r from-amber-500/10 via-[#131A26] to-[#131A26] border border-amber-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center text-base shrink-0">💸</div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-white">Ingresos fijos pendientes por recibir</p>
+            <p id="dashFixedIncomePendingText" class="text-[11px] text-slate-400">0 pendientes</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+          <span id="dashFixedIncomePendingTotal" class="text-lg font-extrabold text-amber-300">$ 0</span>
+          <button onclick="openTab('ingresosFijos')" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold transition active:scale-95">
+            Ver ingresos fijos
+          </button>
         </div>
       </div>
 
@@ -490,7 +511,137 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- PESTAÑA 4: INGRESOS / FANTASÍA IMPRESA                       -->
+    <!-- PESTAÑA 4: INGRESOS FIJOS MENSUALES                          -->
+    <!-- ============================================================ -->
+    <section id="tab-ingresosFijos" class="tab-content hidden fade-in space-y-5">
+
+      <!-- Resumen del mes: total esperado, recibido y pendiente -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 relative overflow-hidden bg-gradient-to-br from-[#131A26] via-[#131A26] to-[#0E1B33] border border-emerald-500/35 rounded-3xl p-5 sm:p-6 shadow-xl shadow-black/40">
+          <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Ingresos recurrentes
+            </div>
+            <p class="text-sm text-slate-400 font-medium">Total esperado del mes</p>
+            <h2 id="fiTotalExpected" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-1">$ 0</h2>
+            <p id="fiCountLabel" class="text-xs text-slate-400 mt-2">0 ingresos fijos activos</p>
+
+            <div class="mt-4 bg-[#0B0F17]/70 border border-[#1F2A3C] rounded-2xl p-3.5">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span id="fiProgressLabel">Recibido del mes</span>
+                <span id="fiReceivedPct" class="text-emerald-400 font-medium">0%</span>
+              </div>
+              <p id="fiMonthBadge" class="text-[11px] text-slate-500">Mes</p>
+              <div class="w-full h-2 rounded-full bg-[#131A26] overflow-hidden mt-2">
+                <div id="fiReceivedBar" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Resumen de ingresos fijos</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Elige el mes para revisar pagos recibidos y pendientes.</p>
+            </div>
+            <!-- Selector de mes propio de Ingresos fijos -->
+            <div class="flex items-center justify-between gap-1.5 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-1 shrink-0">
+              <button type="button" onclick="changeFixedIncomeMonth(-1)" class="p-1.5 rounded-lg hover:bg-[#1F2A3C] text-slate-300 hover:text-white transition active:scale-95" title="Mes anterior">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <input id="fixedIncomeMonthPicker" type="month" onchange="onFixedIncomeMonthChange(this.value)" class="bg-transparent text-xs font-semibold text-white outline-none cursor-pointer text-center" />
+              <button type="button" onclick="changeFixedIncomeMonth(1)" class="p-1.5 rounded-lg hover:bg-[#1F2A3C] text-slate-300 hover:text-white transition active:scale-95" title="Mes siguiente">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+            <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-4 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-medium text-slate-300">Total ya recibido</span>
+                <span class="text-base">✅</span>
+              </div>
+              <p id="fiTotalReceived" class="text-2xl font-extrabold text-emerald-400">$ 0</p>
+              <p id="fiReceivedCountLabel" class="text-[11px] text-slate-400 mt-1">0 pagos recibidos</p>
+            </div>
+            <div class="bg-amber-500/10 border border-amber-500/25 rounded-2xl p-4 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-medium text-slate-300">Total pendiente por cobrar</span>
+                <span class="text-base">⏳</span>
+              </div>
+              <p id="fiTotalPending" class="text-2xl font-extrabold text-amber-300">$ 0</p>
+              <p id="fiPendingCountLabel" class="text-[11px] text-slate-400 mt-1">0 pendientes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de ingreso fijo -->
+      <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 id="fiFormTitle" class="text-base font-bold text-white">Agregar ingreso fijo mensual</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Pagos recurrentes que recibes cada mes de personas (cuotas, servicios, aportes, etc.).</p>
+          </div>
+          <button id="cancelFixedIncomeEditBtn" onclick="cancelFixedIncomeEdit()" class="hidden shrink-0 text-xs text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-[#0B0F17] border border-[#1F2A3C]">
+            Cancelar edición
+          </button>
+        </div>
+
+        <form id="fixedIncomeForm" onsubmit="handleFixedIncomeSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Persona (quien te paga) *</label>
+            <input id="fiPerson" type="text" required maxlength="40" placeholder="Ej: Laura Gómez" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">Concepto / Descripción *</label>
+            <input id="fiConcept" type="text" required maxlength="60" placeholder="Ej: Cuota celular, aporte arriendo" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Monto (COP) *</label>
+            <input id="fiAmount" type="number" min="1" step="1" required placeholder="Ej: 45000" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Día esperado *</label>
+            <select id="fiDay" required class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
+              <!-- Opciones 1-31 dinámicas -->
+            </select>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-6 grid grid-cols-1 sm:grid-cols-6 gap-3">
+            <div class="sm:col-span-4">
+              <label class="block text-xs text-slate-400 mb-1">Notas (opcional)</label>
+              <input id="fiNotes" type="text" maxlength="80" placeholder="Ej: Transfiere por Nequi, plan familiar" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+            </div>
+            <div class="sm:col-span-2 flex items-end">
+              <button id="fiSubmitBtn" type="submit" class="w-full px-6 py-2.5 rounded-xl bg-electric hover:bg-electricHover text-white text-sm font-semibold transition shadow-lg shadow-electric/20 active:scale-95">
+                Guardar ingreso fijo
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de ingresos fijos del mes -->
+      <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Ingresos fijos del mes seleccionado</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Marca como pagado cuando recibas el dinero: se sumará al historial de ingresos de ese mes.</p>
+          </div>
+          <span id="fiListCountBadge" class="shrink-0 self-start sm:self-auto text-xs text-slate-400 bg-[#0B0F17] border border-[#1F2A3C] px-2.5 py-1 rounded-full">0 registros</span>
+        </div>
+        <div id="fiListContainer" class="space-y-3">
+          <!-- Render dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PESTAÑA 5: INGRESOS / FANTASÍA IMPRESA                       -->
     <!-- ============================================================ -->
     <section id="tab-ingresos" class="tab-content hidden fade-in space-y-5">
       <!-- Resumen Fantasía Impresa -->
@@ -703,28 +854,32 @@
 
   <!-- Barra de navegación inferior (Mobile First) -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B0F17]/95 backdrop-blur-lg border-t border-[#1F2A3C] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
-    <div class="grid grid-cols-6 gap-1">
-      <button data-tab="resumen" onclick="openTab('resumen')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
+    <div class="grid grid-cols-7 gap-0.5">
+      <button data-tab="resumen" onclick="openTab('resumen')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         Resumen
       </button>
-      <button data-tab="gastos" onclick="openTab('gastos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
+      <button data-tab="gastos" onclick="openTab('gastos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         Gastos
       </button>
-      <button data-tab="fijos" onclick="openTab('fijos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
+      <button data-tab="fijos" onclick="openTab('fijos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        Fijos
+        G. fijos
       </button>
-      <button data-tab="ingresos" onclick="openTab('ingresos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
+      <button data-tab="ingresosFijos" onclick="openTab('ingresosFijos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v13m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        I. fijos
+      </button>
+      <button data-tab="ingresos" onclick="openTab('ingresos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         Ingresos
       </button>
-      <button data-tab="deudas" onclick="openTab('deudas')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
+      <button data-tab="deudas" onclick="openTab('deudas')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
         Me deben
       </button>
-      <button data-tab="ajustes" onclick="openTab('ajustes')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
+      <button data-tab="ajustes" onclick="openTab('ajustes')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         Ahorros
       </button>
@@ -780,6 +935,31 @@
           </button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-electric hover:bg-electricHover text-xs font-semibold text-white transition">
             Guardar categoría
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para registrar/confirmar el pago de un ingreso fijo -->
+  <div id="fixedIncomePaymentModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl max-w-sm w-full p-5 shadow-2xl fade-in">
+      <h3 id="fiPaymentModalTitle" class="text-base font-bold text-white mb-1">Registrar pago recibido</h3>
+      <p id="fiPaymentModalInfo" class="text-xs text-slate-400 leading-relaxed mb-4"></p>
+      <form id="fiPaymentForm" onsubmit="confirmFixedIncomePayment(event)" class="space-y-3">
+        <input id="fiPaymentFixedId" type="hidden" />
+        <input id="fiPaymentMonth" type="hidden" />
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Fecha real del ingreso *</label>
+          <input id="fiPaymentDate" type="date" required class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          <p id="fiPaymentDateHint" class="text-[10px] text-slate-500 mt-1.5"></p>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button type="button" onclick="closeFixedIncomePaymentModal()" class="px-4 py-2 rounded-xl bg-[#0B0F17] border border-[#1F2A3C] text-xs font-semibold text-slate-300 hover:text-white transition">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-semibold text-white transition">
+            Confirmar pago
           </button>
         </div>
       </form>
@@ -950,6 +1130,7 @@
         debts: [],
         customCategories: [],
         fixedExpenses: [],
+        fixedIncomes: [],
       };
     }
 
@@ -995,14 +1176,105 @@
       return `${ym}-${String(safeDay).padStart(2, '0')}`;
     }
 
+    // Ingresos fijos: pagos recurrentes que recibo cada mes de ciertas personas.
+    // El historial mensual vive en fi.payments = { 'YYYY-MM': { paid, date, incomeId } }.
+    function normalizeFixedIncomes(list) {
+      return (Array.isArray(list) ? list : [])
+        .filter(f => f && typeof f === 'object')
+        .map(f => {
+          const day = Math.round(Number(f.day) || 1);
+          const safeDay = Math.min(31, Math.max(1, day));
+          const payments = {};
+          if (f.payments && typeof f.payments === 'object' && !Array.isArray(f.payments)) {
+            Object.keys(f.payments).forEach(month => {
+              if (!/^\d{4}-\d{2}$/.test(month)) return;
+              const p = f.payments[month];
+              if (!p) return;
+              if (typeof p === 'object') {
+                const rawDate = typeof p.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.date)
+                  ? p.date
+                  : getFixedExpenseDate(month, safeDay);
+                payments[month] = {
+                  paid: true,
+                  date: rawDate,
+                  incomeId: p.incomeId ? String(p.incomeId) : null,
+                };
+              } else if (p === true) {
+                payments[month] = {
+                  paid: true,
+                  date: getFixedExpenseDate(month, safeDay),
+                  incomeId: null,
+                };
+              }
+            });
+          }
+          return {
+            id: f.id || generateId(),
+            person: String(f.person || '').trim() || 'Persona',
+            concept: String(f.concept || '').trim() || 'Pago fijo',
+            amount: Math.round(Number(f.amount) || 0),
+            day: safeDay,
+            notes: typeof f.notes === 'string' ? f.notes : '',
+            payments,
+          };
+        });
+    }
+
+    // Garantiza que cada mes marcado como pagado tenga su movimiento en el
+    // historial de ingresos (útil para respaldos importados o datos antiguos).
+    function reconcileFixedIncomePayments(targetState) {
+      let changed = false;
+      const fixedIncomes = Array.isArray(targetState.fixedIncomes) ? targetState.fixedIncomes : [];
+      if (!Array.isArray(targetState.incomes)) targetState.incomes = [];
+      fixedIncomes.forEach(fi => {
+        if (!fi.payments || typeof fi.payments !== 'object') return;
+        Object.keys(fi.payments).forEach(month => {
+          const pay = fi.payments[month];
+          if (!pay || !pay.paid) return;
+          let inc = pay.incomeId ? targetState.incomes.find(i => i.id === pay.incomeId) : null;
+          if (!inc) {
+            inc = targetState.incomes.find(i => i.fixedIncomeId === fi.id && i.fixedIncomeMonth === month);
+            if (inc) {
+              pay.incomeId = inc.id;
+              changed = true;
+            }
+          }
+          if (!inc) {
+            const newId = generateId();
+            const date = (typeof pay.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pay.date) && pay.date.startsWith(month))
+              ? pay.date
+              : getFixedExpenseDate(month, fi.day);
+            targetState.incomes.push({
+              id: newId,
+              type: 'Otros',
+              amount: Math.round(Number(fi.amount) || 0),
+              description: `Ingreso fijo: ${fi.person} - ${fi.concept}`,
+              date,
+              status: 'Recibido',
+              fixedIncomeId: fi.id,
+              fixedIncomeMonth: month,
+            });
+            pay.incomeId = newId;
+            changed = true;
+          }
+        });
+      });
+      return changed;
+    }
+
     let pendingMigrationSave = false;
     let state = loadState();
     let selectedMonth = getCurrentMonthISO();
     let currentTab = 'resumen';
     let editingExpenseId = null;
     let editingFixedId = null;
+    let editingFixedIncomeId = null;
     let modalCallback = null;
     let categoryModalSource = 'expense';
+
+    if (reconcileFixedIncomePayments(state)) {
+      pendingMigrationSave = true;
+    }
 
     // Si los datos venían de la versión anterior, se guarda la versión migrada
     // (sin borrar nada) para que las nuevas categorías y los gastos fijos queden
@@ -1021,15 +1293,19 @@
         const rawExpenses = Array.isArray(parsed.expenses) ? parsed.expenses : [];
         const rawIncomes = Array.isArray(parsed.incomes) ? parsed.incomes : [];
         const rawFixed = Array.isArray(parsed.fixedExpenses) ? parsed.fixedExpenses : [];
+        const rawFixedIncomes = Array.isArray(parsed.fixedIncomes) ? parsed.fixedIncomes : [];
         const expenses = normalizeExpenses(rawExpenses, customCategories);
         const incomes = normalizeIncomes(rawIncomes);
         const fixedExpenses = normalizeFixedExpenses(rawFixed, customCategories);
+        const fixedIncomes = normalizeFixedIncomes(rawFixedIncomes);
 
         const migrated = !Array.isArray(parsed.customCategories)
           || !Array.isArray(parsed.fixedExpenses)
+          || !Array.isArray(parsed.fixedIncomes)
           || JSON.stringify(rawExpenses) !== JSON.stringify(expenses)
           || JSON.stringify(rawIncomes) !== JSON.stringify(incomes)
-          || JSON.stringify(rawFixed) !== JSON.stringify(fixedExpenses);
+          || JSON.stringify(rawFixed) !== JSON.stringify(fixedExpenses)
+          || JSON.stringify(rawFixedIncomes) !== JSON.stringify(fixedIncomes);
         if (migrated) pendingMigrationSave = true;
 
         return {
@@ -1040,6 +1316,7 @@
           debts: Array.isArray(parsed.debts) ? parsed.debts : [],
           customCategories,
           fixedExpenses,
+          fixedIncomes,
         };
       } catch (e) {
         return createDefaultState();
@@ -1114,16 +1391,16 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tabName;
         btn.className = isActive
-          ? 'nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-2 whitespace-nowrap bg-electric text-white shadow-md shadow-electric/25'
-          : 'nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-400 hover:text-white hover:bg-[#1F2A3C]/60';
+          ? 'nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap bg-electric text-white shadow-md shadow-electric/25'
+          : 'nav-btn flex-1 py-2.5 px-1.5 xl:px-2 rounded-xl text-[11px] xl:text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white hover:bg-[#1F2A3C]/60';
       });
 
       // Mobile nav styles
       document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
         const isActive = btn.dataset.tab === tabName;
         btn.className = isActive
-          ? 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition text-electric bg-electric/10'
-          : 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition text-slate-400 hover:text-white';
+          ? 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-semibold transition text-electric bg-electric/10'
+          : 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[9px] leading-tight font-medium transition text-slate-400 hover:text-white';
       });
 
       renderAll();
@@ -1187,6 +1464,7 @@
       renderQuickChips();
       renderExpensesTab();
       renderFixedTab();
+      renderFixedIncomesTab();
       renderIncomesTab();
       renderDebtsTab();
       renderSettingsTab();
@@ -1211,7 +1489,12 @@
       const patrimonioTotal = deboTener + totalPendingDebts;
 
       // Welcome banner si no hay nada registrado
-      const isCompletelyEmpty = state.expenses.length === 0 && state.incomes.length === 0 && state.debts.length === 0;
+      const isCompletelyEmpty = state.expenses.length === 0
+        && state.incomes.length === 0
+        && state.debts.length === 0
+        && (state.fixedExpenses || []).length === 0
+        && (state.fixedIncomes || []).length === 0
+        && (state.customCategories || []).length === 0;
       document.getElementById('emptyWelcomeBanner').classList.toggle('hidden', !isCompletelyEmpty);
 
       // KPIs
@@ -1225,6 +1508,20 @@
       document.getElementById('kpiFantasiaMes').textContent = formatCOP(totalFantasiaMonth);
       document.getElementById('kpiGastosMes').textContent = formatCOP(totalExpensesMonth);
       document.getElementById('kpiIngresosMesSub').textContent = `Ingresos totales: ${formatCOP(totalIncomesMonth)}`;
+
+      // Indicador de ingresos fijos pendientes por recibir en el mes
+      const fiStats = getFixedIncomeMonthStats(selectedMonth);
+      const fiPendingBanner = document.getElementById('dashboardFixedIncomePending');
+      if (fiPendingBanner) {
+        if (fiStats.pendingCount > 0) {
+          fiPendingBanner.classList.remove('hidden');
+          document.getElementById('dashFixedIncomePendingText').textContent =
+            `${fiStats.pendingCount} ${fiStats.pendingCount === 1 ? 'pago fijo pendiente' : 'pagos fijos pendientes'} en ${formatMonthLabel(selectedMonth)}`;
+          document.getElementById('dashFixedIncomePendingTotal').textContent = formatCOP(fiStats.totalPending);
+        } else {
+          fiPendingBanner.classList.add('hidden');
+        }
+      }
 
       document.getElementById('donutMonthBadge').textContent = formatMonthLabel(selectedMonth);
       document.getElementById('donutTotalText').textContent = formatCOP(totalExpensesMonth);
@@ -1307,15 +1604,17 @@
         } else {
           const isFantasia = item.type === 'Fantasía Impresa';
           const incomeMeta = getIncomeMeta(item.type);
+          const incomeKindLabel = item.fixedIncomeId ? 'Ingreso fijo' : item.type;
+          const incomeIcon = item.fixedIncomeId ? '🔁' : incomeMeta.icon;
           return `
             <div class="flex items-center justify-between gap-3 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 ${isFantasia ? 'bg-electric/15' : 'bg-emerald-500/15'}">
-                  ${incomeMeta.icon}
+                  ${incomeIcon}
                 </div>
                 <div class="min-w-0">
                   <p class="text-sm font-medium text-white truncate">${escapeHtml(item.description)}</p>
-                  <p class="text-[11px] text-slate-400 truncate">${escapeHtml(item.type)} · ${formatDateShort(item.date)}</p>
+                  <p class="text-[11px] text-slate-400 truncate">${escapeHtml(incomeKindLabel)}${item.fixedIncomeId ? ' · <span class="text-emerald-400">Fijo</span>' : ''} · ${formatDateShort(item.date)}</p>
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
@@ -1868,10 +2167,25 @@
     }
 
     function deleteIncome(id) {
+      const inc = state.incomes.find(i => i.id === id);
+      let revertedFixedIncome = false;
+      if (inc && inc.fixedIncomeId && inc.fixedIncomeMonth) {
+        const fi = (state.fixedIncomes || []).find(f => f.id === inc.fixedIncomeId);
+        const pay = fi && fi.payments ? fi.payments[inc.fixedIncomeMonth] : null;
+        if (pay && (!pay.incomeId || pay.incomeId === id)) {
+          delete fi.payments[inc.fixedIncomeMonth];
+          revertedFixedIncome = true;
+        }
+      }
       state.incomes = state.incomes.filter(i => i.id !== id);
       saveState();
       renderAll();
-      showToast('Ingreso eliminado', 'info');
+      showToast(
+        revertedFixedIncome
+          ? 'Ingreso fijo eliminado: vuelve a estar Pendiente en ese mes'
+          : 'Ingreso eliminado',
+        'info'
+      );
     }
 
     function renderIncomesTab() {
@@ -1893,15 +2207,17 @@
       container.innerHTML = monthInc.map(item => {
         const isFantasia = item.type === 'Fantasía Impresa';
         const incomeMeta = getIncomeMeta(item.type);
+        const incomeKindLabel = item.fixedIncomeId ? 'Ingreso fijo' : item.type;
+        const incomeIcon = item.fixedIncomeId ? '🔁' : incomeMeta.icon;
         return `
           <div class="flex items-center justify-between gap-3 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 ${isFantasia ? 'bg-electric/15' : 'bg-emerald-500/15'}">
-                ${incomeMeta.icon}
+                ${incomeIcon}
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-medium text-white truncate">${escapeHtml(item.description)}</p>
-                <p class="text-[11px] text-slate-400 truncate">${escapeHtml(item.type)} · ${formatDateShort(item.date)} · <span class="text-emerald-400">Recibido</span></p>
+                <p class="text-[11px] text-slate-400 truncate">${escapeHtml(incomeKindLabel)}${item.fixedIncomeId ? ' · <span class="text-emerald-400">Fijo</span>' : ''} · ${formatDateShort(item.date)} · <span class="text-emerald-400">Recibido</span></p>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -1909,6 +2225,399 @@
               <button onclick="deleteIncome('${item.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Eliminar">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INGRESOS FIJOS MENSUALES
+    // =========================================================================
+    function getFixedIncomeMonthRange(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+      return {
+        min: `${ym}-01`,
+        max: `${ym}-${String(lastDay).padStart(2, '0')}`,
+      };
+    }
+
+    function getFixedIncomePayment(fi, month) {
+      if (!fi || !fi.payments || typeof fi.payments !== 'object') return null;
+      const pay = fi.payments[month];
+      return pay && pay.paid ? pay : null;
+    }
+
+    function getFixedIncomeMonthStats(month) {
+      const list = Array.isArray(state.fixedIncomes) ? state.fixedIncomes : [];
+      let totalExpected = 0;
+      let totalReceived = 0;
+      let paidCount = 0;
+      let pendingCount = 0;
+
+      const items = list.map(fi => {
+        const payment = getFixedIncomePayment(fi, month);
+        const amount = Math.round(Number(fi.amount) || 0);
+        const paid = Boolean(payment);
+        totalExpected += amount;
+        if (paid) {
+          totalReceived += amount;
+          paidCount += 1;
+        } else {
+          pendingCount += 1;
+        }
+        return { ...fi, amount, paid, payment };
+      });
+
+      return {
+        items,
+        totalExpected,
+        totalReceived,
+        totalPending: Math.max(0, totalExpected - totalReceived),
+        paidCount,
+        pendingCount,
+      };
+    }
+
+    function syncFixedIncomeSelects(resetValues = false) {
+      const daySel = document.getElementById('fiDay');
+      if (!daySel) return;
+      if (!daySel.options.length) {
+        daySel.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">Día ${i + 1}</option>`).join('');
+      }
+      if (resetValues) {
+        daySel.value = '1';
+      } else {
+        const prevDay = daySel.value || '1';
+        const validDay = /^\d+$/.test(prevDay) && Number(prevDay) >= 1 && Number(prevDay) <= 31 ? prevDay : '1';
+        daySel.value = validDay;
+      }
+    }
+
+    function handleFixedIncomeSubmit(e) {
+      e.preventDefault();
+      const person = document.getElementById('fiPerson').value.trim();
+      const concept = document.getElementById('fiConcept').value.trim();
+      const amount = Math.round(Number(document.getElementById('fiAmount').value));
+      const day = Math.min(31, Math.max(1, Math.round(Number(document.getElementById('fiDay').value) || 1)));
+      const notes = document.getElementById('fiNotes').value.trim();
+
+      if (!person || !concept || !amount || amount <= 0) {
+        showToast('Completa persona, concepto y un monto válido', 'error');
+        return;
+      }
+
+      if (editingFixedIncomeId) {
+        const idx = state.fixedIncomes.findIndex(f => f.id === editingFixedIncomeId);
+        if (idx !== -1) {
+          state.fixedIncomes[idx] = {
+            ...state.fixedIncomes[idx],
+            person,
+            concept,
+            amount,
+            day,
+            notes,
+          };
+          showToast('Ingreso fijo actualizado');
+        }
+        cancelFixedIncomeEdit();
+      } else {
+        state.fixedIncomes.push({
+          id: generateId(),
+          person,
+          concept,
+          amount,
+          day,
+          notes,
+          payments: {},
+        });
+        showToast('Ingreso fijo agregado');
+        document.getElementById('fixedIncomeForm').reset();
+        syncFixedIncomeSelects(true);
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function editFixedIncome(id) {
+      const item = (state.fixedIncomes || []).find(f => f.id === id);
+      if (!item) return;
+      editingFixedIncomeId = id;
+      syncFixedIncomeSelects(false);
+      document.getElementById('fiPerson').value = item.person;
+      document.getElementById('fiConcept').value = item.concept;
+      document.getElementById('fiAmount').value = item.amount;
+      document.getElementById('fiDay').value = String(Math.min(31, Math.max(1, Number(item.day) || 1)));
+      document.getElementById('fiNotes').value = item.notes || '';
+      document.getElementById('fiFormTitle').textContent = 'Editar ingreso fijo mensual';
+      document.getElementById('fiSubmitBtn').textContent = 'Actualizar ingreso fijo';
+      document.getElementById('cancelFixedIncomeEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelFixedIncomeEdit() {
+      editingFixedIncomeId = null;
+      const form = document.getElementById('fixedIncomeForm');
+      if (form) form.reset();
+      syncFixedIncomeSelects(true);
+      const title = document.getElementById('fiFormTitle');
+      if (title) title.textContent = 'Agregar ingreso fijo mensual';
+      const btn = document.getElementById('fiSubmitBtn');
+      if (btn) btn.textContent = 'Guardar ingreso fijo';
+      const cancelBtn = document.getElementById('cancelFixedIncomeEditBtn');
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+    }
+
+    function deleteFixedIncome(id) {
+      const fi = (state.fixedIncomes || []).find(f => f.id === id);
+      if (!fi) return;
+      openCustomModal({
+        title: `¿Eliminar ingreso fijo de "${fi.person}"?`,
+        message: `Se eliminará "${fi.concept}" de tus ingresos fijos mensuales. Los pagos ya registrados en el historial de ingresos no se borran.`,
+        confirmText: 'Sí, eliminar',
+        cancelText: 'Cancelar',
+        onConfirm: () => {
+          state.fixedIncomes = state.fixedIncomes.filter(f => f.id !== id);
+          if (editingFixedIncomeId === id) cancelFixedIncomeEdit();
+          saveState();
+          renderAll();
+          showToast('Ingreso fijo eliminado', 'info');
+        }
+      });
+    }
+
+    function openFixedIncomePaymentModal(id, month) {
+      const fi = (state.fixedIncomes || []).find(f => f.id === id);
+      if (!fi) return;
+      if (getFixedIncomePayment(fi, month)) {
+        showToast('Este pago ya está marcado como pagado en ese mes', 'info');
+        return;
+      }
+      const range = getFixedIncomeMonthRange(month);
+      const defaultDate = month === getCurrentMonthISO()
+        ? getTodayISO()
+        : getFixedExpenseDate(month, fi.day);
+
+      document.getElementById('fiPaymentFixedId').value = id;
+      document.getElementById('fiPaymentMonth').value = month;
+      const dateInput = document.getElementById('fiPaymentDate');
+      dateInput.min = range.min;
+      dateInput.max = range.max;
+      dateInput.value = defaultDate;
+      document.getElementById('fiPaymentModalTitle').textContent = `Registrar pago de ${fi.person}`;
+      document.getElementById('fiPaymentModalInfo').textContent =
+        `${fi.concept} · ${formatCOP(fi.amount)} · ${formatMonthLabel(month)}. Se creará un movimiento en el historial de Ingresos de ese mes.`;
+      document.getElementById('fiPaymentDateHint').textContent =
+        `Debe estar entre ${formatDateShort(range.min)} y ${formatDateShort(range.max)} (${formatMonthLabel(month)}).`;
+      document.getElementById('fixedIncomePaymentModal').classList.remove('hidden');
+      setTimeout(() => dateInput.focus(), 30);
+    }
+
+    function closeFixedIncomePaymentModal() {
+      const modal = document.getElementById('fixedIncomePaymentModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmFixedIncomePayment(e) {
+      e.preventDefault();
+      const id = document.getElementById('fiPaymentFixedId').value;
+      const month = document.getElementById('fiPaymentMonth').value;
+      const date = document.getElementById('fiPaymentDate').value;
+      const fi = (state.fixedIncomes || []).find(f => f.id === id);
+      if (!fi) {
+        closeFixedIncomePaymentModal();
+        return;
+      }
+      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        showToast('Elige una fecha válida para el ingreso', 'error');
+        return;
+      }
+      if (!date.startsWith(month)) {
+        showToast(`La fecha debe pertenecer a ${formatMonthLabel(month)}`, 'error');
+        return;
+      }
+      if (getFixedIncomePayment(fi, month)) {
+        closeFixedIncomePaymentModal();
+        renderAll();
+        return;
+      }
+      const amount = Math.round(Number(fi.amount) || 0);
+      if (amount <= 0) {
+        showToast('El ingreso fijo debe tener un monto mayor a cero', 'error');
+        return;
+      }
+      if (!fi.payments || typeof fi.payments !== 'object') fi.payments = {};
+      const incomeId = generateId();
+      state.incomes.push({
+        id: incomeId,
+        type: 'Otros',
+        amount,
+        description: `Ingreso fijo: ${fi.person} - ${fi.concept}`,
+        date,
+        status: 'Recibido',
+        fixedIncomeId: fi.id,
+        fixedIncomeMonth: month,
+      });
+      fi.payments[month] = { paid: true, date, incomeId };
+      saveState();
+      closeFixedIncomePaymentModal();
+      renderAll();
+      showToast(`Pago de ${fi.person} registrado en ${formatMonthLabel(month)}`);
+    }
+
+    function updateFixedIncomePaymentDate(id, month, value) {
+      const fi = (state.fixedIncomes || []).find(f => f.id === id);
+      const pay = fi ? getFixedIncomePayment(fi, month) : null;
+      if (!fi || !pay) return;
+      const range = getFixedIncomeMonthRange(month);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '') || value < range.min || value > range.max) {
+        showToast(`La fecha debe pertenecer a ${formatMonthLabel(month)}`, 'error');
+        renderAll();
+        return;
+      }
+      pay.date = value;
+      const inc = state.incomes.find(i => i.id === pay.incomeId)
+        || state.incomes.find(i => i.fixedIncomeId === fi.id && i.fixedIncomeMonth === month);
+      if (inc) {
+        inc.date = value;
+        pay.incomeId = inc.id;
+      }
+      saveState();
+      renderAll();
+      showToast('Fecha de pago actualizada');
+    }
+
+    function undoFixedIncomePayment(id, month) {
+      const fi = (state.fixedIncomes || []).find(f => f.id === id);
+      const pay = fi ? getFixedIncomePayment(fi, month) : null;
+      if (!fi || !pay) return;
+      openCustomModal({
+        title: `¿Deshacer pago de ${fi.person}?`,
+        message: `Se eliminará el ingreso de ${formatCOP(fi.amount)} registrado en ${formatMonthLabel(month)} y "${fi.concept}" volverá a estar Pendiente en ese mes.`,
+        confirmText: 'Sí, deshacer',
+        cancelText: 'Cancelar',
+        onConfirm: () => {
+          const cur = (state.fixedIncomes || []).find(f => f.id === id);
+          const curPay = cur ? getFixedIncomePayment(cur, month) : null;
+          if (!cur || !curPay) return;
+          const incomeIdRef = curPay.incomeId;
+          state.incomes = state.incomes.filter(i =>
+            !(i.id === incomeIdRef || (i.fixedIncomeId === id && i.fixedIncomeMonth === month))
+          );
+          delete cur.payments[month];
+          saveState();
+          renderAll();
+          showToast('Pago deshecho: vuelve a estar Pendiente', 'info');
+        }
+      });
+    }
+
+    function changeFixedIncomeMonth(delta) {
+      changeMonth(delta);
+    }
+
+    function onFixedIncomeMonthChange(val) {
+      if (val && /^\d{4}-\d{2}$/.test(val)) {
+        selectedMonth = val;
+        const headerPicker = document.getElementById('monthPicker');
+        if (headerPicker) headerPicker.value = val;
+        renderAll();
+      }
+    }
+
+    function renderFixedIncomesTab() {
+      const monthPicker = document.getElementById('fixedIncomeMonthPicker');
+      if (monthPicker) monthPicker.value = selectedMonth;
+      const container = document.getElementById('fiListContainer');
+      if (!container) return;
+      syncFixedIncomeSelects(false);
+
+      const stats = getFixedIncomeMonthStats(selectedMonth);
+      const pct = stats.totalExpected > 0 ? Math.round((stats.totalReceived / stats.totalExpected) * 100) : 0;
+
+      document.getElementById('fiTotalExpected').textContent = formatCOP(stats.totalExpected);
+      document.getElementById('fiTotalReceived').textContent = formatCOP(stats.totalReceived);
+      document.getElementById('fiTotalPending').textContent = formatCOP(stats.totalPending);
+      document.getElementById('fiMonthBadge').textContent = formatMonthLabel(selectedMonth);
+      document.getElementById('fiCountLabel').textContent =
+        `${stats.items.length} ${stats.items.length === 1 ? 'ingreso fijo activo' : 'ingresos fijos activos'}`;
+      document.getElementById('fiReceivedPct').textContent = `${pct}%`;
+      document.getElementById('fiReceivedBar').style.width = `${Math.min(100, pct)}%`;
+      document.getElementById('fiReceivedCountLabel').textContent =
+        `${stats.paidCount} ${stats.paidCount === 1 ? 'pago recibido' : 'pagos recibidos'}`;
+      document.getElementById('fiPendingCountLabel').textContent =
+        `${stats.pendingCount} ${stats.pendingCount === 1 ? 'pendiente' : 'pendientes'}`;
+      document.getElementById('fiListCountBadge').textContent =
+        `${stats.items.length} ${stats.items.length === 1 ? 'registro' : 'registros'}`;
+
+      const sorted = [...stats.items].sort((a, b) =>
+        (Number(a.day) || 0) - (Number(b.day) || 0) || String(a.person).localeCompare(String(b.person))
+      );
+
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500 border border-dashed border-[#1F2A3C] rounded-xl">No hay ingresos fijos registrados. Crea el primero con el formulario de arriba.</div>`;
+        return;
+      }
+
+      const range = getFixedIncomeMonthRange(selectedMonth);
+      container.innerHTML = sorted.map(fi => {
+        const pay = fi.payment;
+        const statusBadge = fi.paid
+          ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Pagado</span>`
+          : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Pendiente</span>`;
+
+        const actionRow = fi.paid
+          ? `
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-[11px] text-slate-400 whitespace-nowrap">Pagado el</label>
+              <input type="date" value="${escapeHtml(pay.date)}" min="${range.min}" max="${range.max}" onchange="updateFixedIncomePaymentDate('${fi.id}', '${selectedMonth}', this.value)" class="bg-[#131A26] border border-[#1F2A3C] focus:border-emerald-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none" title="Editar fecha real del pago" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="undoFixedIncomePayment('${fi.id}', '${selectedMonth}')" class="px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-300 text-xs font-semibold transition">
+                Deshacer pago
+              </button>
+              <button type="button" onclick="editFixedIncome('${fi.id}')" class="px-3 py-1.5 rounded-lg bg-[#131A26] hover:bg-[#1F2A3C] border border-[#1F2A3C] text-slate-300 text-xs font-semibold transition">
+                Editar
+              </button>
+              <button type="button" onclick="deleteFixedIncome('${fi.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-400 text-xs font-semibold transition">
+                Eliminar
+              </button>
+            </div>`
+          : `
+            <button type="button" onclick="openFixedIncomePaymentModal('${fi.id}', '${selectedMonth}')" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/30 text-emerald-400 active:scale-95">
+              ✓ Marcar como pagado
+            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="editFixedIncome('${fi.id}')" class="px-3 py-1.5 rounded-lg bg-[#131A26] hover:bg-[#1F2A3C] border border-[#1F2A3C] text-slate-300 text-xs font-semibold transition">
+                Editar
+              </button>
+              <button type="button" onclick="deleteFixedIncome('${fi.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-400 text-xs font-semibold transition">
+                Eliminar
+              </button>
+            </div>`;
+
+        return `
+          <div class="flex flex-col gap-3 bg-[#0B0F17] border ${fi.paid ? 'border-emerald-500/25' : 'border-[#1F2A3C]'} rounded-xl p-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 ${fi.paid ? 'bg-emerald-500/15' : 'bg-amber-500/15'}">
+                  ${fi.paid ? '✅' : '👤'}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-sm font-semibold text-white truncate">${escapeHtml(fi.person)}</p>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-electric/10 text-electric border border-electric/25">Día ${fi.day}</span>
+                    ${statusBadge}
+                  </div>
+                  <p class="text-xs text-slate-300 mt-1 truncate">${escapeHtml(fi.concept)}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5 truncate">${fi.notes ? escapeHtml(fi.notes) : 'Sin notas'}</p>
+                </div>
+              </div>
+              <span class="text-sm font-bold ${fi.paid ? 'text-emerald-400' : 'text-white'} shrink-0">${formatCOP(fi.amount)}</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2 border-t border-[#1F2A3C]">
+              ${actionRow}
             </div>
           </div>`;
       }).join('');
@@ -2166,7 +2875,7 @@
           const parsed = JSON.parse(e.target.result);
           if (!parsed || typeof parsed !== 'object') throw new Error('Formato inválido');
           const importedCustomCategories = normalizeCustomCategories(parsed.customCategories);
-          state = {
+          const newState = {
             baseBalance: Number(parsed.baseBalance) || 0,
             savings: Array.isArray(parsed.savings) && parsed.savings.length > 0 ? parsed.savings : createDefaultState().savings,
             expenses: normalizeExpenses(parsed.expenses, importedCustomCategories),
@@ -2174,9 +2883,14 @@
             debts: Array.isArray(parsed.debts) ? parsed.debts : [],
             customCategories: importedCustomCategories,
             fixedExpenses: normalizeFixedExpenses(parsed.fixedExpenses, importedCustomCategories),
+            fixedIncomes: normalizeFixedIncomes(parsed.fixedIncomes),
           };
+          reconcileFixedIncomePayments(newState);
+          state = newState;
           cancelExpenseEdit();
           cancelFixedEdit();
+          cancelFixedIncomeEdit();
+          closeFixedIncomePaymentModal();
           saveState();
           renderAll();
           showToast('Datos importados correctamente');
@@ -2192,7 +2906,7 @@
       const headers = ['Tipo', 'Fecha', 'Categoría/Origen', 'Descripción/Nota', 'Monto (COP)', 'Método/Estado'];
       const rows = [
         ...state.expenses.map(e => ['Gasto', e.date, getCategoryMeta(e.category).label, e.note, -e.amount, e.method || '']),
-        ...state.incomes.map(i => ['Ingreso', i.date, i.type, i.description, i.amount, i.status || 'Recibido']),
+        ...state.incomes.map(i => ['Ingreso', i.date, i.fixedIncomeId ? 'Ingreso fijo' : i.type, i.description, i.amount, i.status || 'Recibido']),
         ...state.debts.map(d => ['Por cobrar', d.date, d.person, d.concept, d.amount, d.status]),
       ];
 
@@ -2206,6 +2920,29 @@
 
     function loadSampleData() {
       const ym = selectedMonth;
+      const sampleFiIncomeId = generateId();
+      const sampleFixedIncomes = [
+        {
+          id: generateId(),
+          person: 'Laura Gómez',
+          concept: 'Aporte arriendo / servicios',
+          amount: 350000,
+          day: 5,
+          notes: 'Transfiere por Nequi',
+          payments: {},
+        },
+        {
+          id: generateId(),
+          person: 'Carlos Pérez',
+          concept: 'Cuota celular compartido',
+          amount: 45000,
+          day: 20,
+          notes: 'Plan familiar',
+          payments: {},
+        },
+      ];
+      const sampleFiPayDate = getFixedExpenseDate(ym, 5);
+      sampleFixedIncomes[0].payments[ym] = { paid: true, date: sampleFiPayDate, incomeId: sampleFiIncomeId };
       state = {
         baseBalance: 250000,
         savings: [
@@ -2226,6 +2963,16 @@
           { id: generateId(), type: 'Fantasía Impresa', amount: 145000, description: 'Estampados gorras (Cliente Laura)', date: `${ym}-11`, status: 'Recibido' },
           { id: generateId(), type: 'Sueldo', amount: 1200000, description: 'Pago quincena / salario', date: `${ym}-01`, status: 'Recibido' },
           { id: generateId(), type: 'Ventas', amount: 95000, description: 'Venta de camiseta extra', date: `${ym}-14`, status: 'Recibido' },
+          {
+            id: sampleFiIncomeId,
+            type: 'Otros',
+            amount: 350000,
+            description: 'Ingreso fijo: Laura Gómez - Aporte arriendo / servicios',
+            date: sampleFiPayDate,
+            status: 'Recibido',
+            fixedIncomeId: sampleFixedIncomes[0].id,
+            fixedIncomeMonth: ym,
+          },
         ],
         debts: [
           { id: generateId(), person: 'Carlos Pérez', concept: 'Pedido Fantasía Impresa (buzo)', amount: 95000, date: `${ym}-09`, status: 'Pendiente' },
@@ -2237,6 +2984,7 @@
           { id: generateId(), name: 'Internet hogar', amount: 89900, category: 'Celular / Internet', day: 5, notes: 'Plan fibra 200 Mbps', registeredMonths: [] },
           { id: generateId(), name: 'Spotify + Netflix', amount: 49900, category: 'Suscripciones / Plataformas', day: 15, notes: 'Plan familiar', registeredMonths: [] },
         ],
+        fixedIncomes: sampleFixedIncomes,
       };
       saveState();
       renderAll();
@@ -2246,7 +2994,7 @@
     function confirmClearAllData() {
       openCustomModal({
         title: '¿Borrar todos los datos?',
-        message: 'Se eliminarán todos tus gastos, ingresos, deudas, gastos fijos, categorías personalizadas y bolsillos guardados en este navegador. Te recomendamos exportar un respaldo JSON antes.',
+        message: 'Se eliminarán todos tus gastos, ingresos, deudas, gastos fijos, ingresos fijos (con su historial mensual), categorías personalizadas y bolsillos guardados en este navegador. Te recomendamos exportar un respaldo JSON antes.',
         confirmText: 'Sí, borrar todo',
         cancelText: 'Cancelar',
         onConfirm: () => {
