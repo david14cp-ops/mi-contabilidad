@@ -2,7 +2,7 @@
 // Todas las rutas son relativas (./) para funcionar en GitHub Pages
 // bajo una subruta como /mi-contabilidad/.
 
-const CACHE_NAME = 'mi-contabilidad-v3';
+const CACHE_NAME = 'mi-contabilidad-v4';
 
 // Recursos locales indispensables para cargar la app sin conexión.
 const CORE_ASSETS = [
@@ -15,13 +15,23 @@ const CORE_ASSETS = [
   './icons/apple-touch-icon.png',
 ];
 
-// Recursos externos críticos (Tailwind CDN y fuente Inter). Se precargan
-// con modo no-cors para que la app se vea igual sin conexión desde la
-// primera visita; si fallan, la instalación continúa igualmente.
+// Recursos externos críticos (Tailwind CDN, fuente Inter y Supabase JS). Se
+// precargan con modo no-cors para que la app se vea igual sin conexión desde
+// la primera visita; si fallan, la instalación continúa igualmente.
 const EXTERNAL_ASSETS = [
   'https://cdn.tailwindcss.com/',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
 ];
+
+// Solo estos orígenes externos se cachean. Cualquier otro (por ejemplo la API
+// REST de Supabase, que siempre debe traer datos frescos) va directo a la red.
+const CACHEABLE_EXTERNAL_ORIGINS = new Set([
+  'https://cdn.tailwindcss.com',
+  'https://fonts.googleapis.com',
+  'https://fonts.gstatic.com',
+  'https://cdn.jsdelivr.net',
+]);
 
 // Instalación: precarga el shell de la app y activa la nueva versión.
 self.addEventListener('install', (event) => {
@@ -114,7 +124,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Recursos externos (Tailwind CDN, Google Fonts): stale-while-revalidate.
+  // Otros orígenes (API de Supabase, etc.): sin interceptar para no servir
+  // respuestas desactualizadas ni cachear datos privados.
+  if (!CACHEABLE_EXTERNAL_ORIGINS.has(url.origin)) return;
+
+  // Recursos externos permitidos (CDNs y fuentes): stale-while-revalidate.
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)

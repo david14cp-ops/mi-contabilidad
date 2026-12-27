@@ -40,6 +40,9 @@
       }
     };
   </script>
+  <!-- Supabase JS (CDN oficial jsDelivr). La URL y la clave se configuran en Ajustes y solo se guardan en localStorage. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -127,8 +130,13 @@
         </button>
       </div>
 
-      <!-- Acciones del encabezado: selector de mes + botón de instalación PWA -->
+      <!-- Acciones del encabezado: estado de sincronización + selector de mes + botón de instalación PWA -->
       <div class="flex items-center gap-2">
+        <!-- Indicador de estado de sincronización con Supabase -->
+        <button id="syncStatusPill" type="button" onclick="scrollToSyncCard()" title="Estado de sincronización" aria-label="Estado de sincronización" class="shrink-0 flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-2xl border text-[11px] sm:text-xs font-semibold transition active:scale-95 text-slate-400 border-[#1F2A3C] bg-[#131A26]">
+          <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span id="syncStatusPillText" class="hidden sm:inline">Sin configurar</span>
+        </button>
         <!-- Selector de mes -->
         <div class="flex flex-1 sm:flex-none items-center justify-between sm:justify-end gap-2 bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-1.5">
           <button onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-[#1F2A3C] text-slate-300 hover:text-white transition active:scale-95" title="Mes anterior">
@@ -821,6 +829,74 @@
         </div>
       </div>
 
+      <!-- Sincronización entre dispositivos (Supabase) -->
+      <div id="supabaseSyncCard" class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Sincronización entre dispositivos (Supabase)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Conecta tu propio proyecto de Supabase para mantener tus datos al día en todos tus dispositivos. Las credenciales solo se guardan en este navegador y nunca se incluyen en la exportación JSON.</p>
+          </div>
+          <span id="syncCardBadge" class="shrink-0 self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-slate-500/15 text-slate-300 border-slate-500/30">
+            <span id="syncCardStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+            <span id="syncCardStatusText">Sin configurar</span>
+          </span>
+        </div>
+
+        <form id="supabaseForm" onsubmit="handleSupabaseConnect(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Supabase URL</label>
+            <input id="supabaseUrl" type="url" placeholder="https://tuproyecto.supabase.co" autocomplete="off" spellcheck="false" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Publishable / Anon Key</label>
+            <input id="supabaseAnonKey" type="password" placeholder="Tu publishable / anon key" autocomplete="new-password" spellcheck="false" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Código de sincronización (Sync ID)</label>
+            <input id="supabaseSyncId" type="text" placeholder="contabilidad-david-2026" autocomplete="off" spellcheck="false" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div class="sm:col-span-3 flex flex-wrap gap-2.5">
+            <button id="supabaseConnectBtn" type="submit" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electricHover text-white text-xs font-semibold transition shadow-lg shadow-electric/20 active:scale-95">
+              Guardar y conectar
+            </button>
+            <button type="button" onclick="syncNow()" class="px-4 py-2.5 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/30 text-electric text-xs font-semibold transition active:scale-95">
+              Sincronizar ahora
+            </button>
+            <button type="button" onclick="uploadLocalToCloud()" class="px-4 py-2.5 rounded-xl bg-[#0B0F17] hover:bg-[#1A2332] border border-[#1F2A3C] text-slate-200 text-xs font-semibold transition active:scale-95">
+              Subir datos locales a la nube
+            </button>
+            <button type="button" onclick="confirmDownloadFromCloud()" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-semibold transition active:scale-95">
+              Descargar de la nube
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-4 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3.5">
+          <p id="syncCardStatusDetail" class="text-[11px] text-slate-400 leading-relaxed">Configura tu proyecto de Supabase para sincronizar entre dispositivos.</p>
+          <p id="syncLastSyncLabel" class="text-[10px] text-slate-500 mt-1.5"></p>
+        </div>
+        <p class="text-[10px] text-slate-500 mt-3 leading-relaxed">
+          Tabla requerida: <code class="text-slate-400">mi_contabilidad_state</code> con columnas <code class="text-slate-400">id</code> (text, PK), <code class="text-slate-400">data</code> (jsonb) y <code class="text-slate-400">updated_at</code> (timestamptz). El Sync ID identifica tu fila: usa uno difícil de adivinar (la anon/publishable key es pública por diseño).
+        </p>
+        <details class="mt-2 text-[10px] text-slate-500">
+          <summary class="cursor-pointer text-slate-400 hover:text-white transition select-none">Ver SQL sugerido para crear la tabla y sus permisos en Supabase</summary>
+          <pre class="mt-2 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3 overflow-x-auto text-[10px] text-slate-300 leading-relaxed">create table if not exists public.mi_contabilidad_state (
+  id text primary key,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.mi_contabilidad_state enable row level security;
+
+create policy "mi_contabilidad_select" on public.mi_contabilidad_state
+  for select to anon, authenticated using (true);
+create policy "mi_contabilidad_insert" on public.mi_contabilidad_state
+  for insert to anon, authenticated with check (true);
+create policy "mi_contabilidad_update" on public.mi_contabilidad_state
+  for update to anon, authenticated using (true) with check (true);</pre>
+        </details>
+      </div>
+
       <!-- Respaldo y Exportación -->
       <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
         <h2 class="text-base font-bold text-white mb-1">Respaldo y datos</h2>
@@ -974,6 +1050,12 @@
     // CONSTANTES Y CONFIGURACIÓN
     // =========================================================================
     const STORAGE_KEY = 'mi_contabilidad_cop_v1';
+
+    // Sincronización con Supabase: las credenciales viven en una clave aparte
+    // de localStorage para que nunca se incluyan en la exportación JSON normal.
+    const SUPABASE_CONFIG_KEY = 'mi_contabilidad_supabase_v1';
+    const SYNC_META_KEY = 'mi_contabilidad_sync_meta_v1';
+    const SUPABASE_TABLE = 'mi_contabilidad_state';
 
     // Catálogo base de categorías de gastos. Las personalizadas se guardan en
     // state.customCategories (y por tanto también en localStorage y en el JSON).
@@ -1272,16 +1354,26 @@
     let modalCallback = null;
     let categoryModalSource = 'expense';
 
+    // Estado interno de la sincronización con Supabase.
+    let syncMeta = loadSyncMeta();
+    let supabaseClient = null;
+    let supabaseClientSignature = '';
+    let syncDebounceTimer = null;
+    let syncOperation = null;
+    let syncUiReady = false;
+    let syncListenersReady = false;
+
     if (reconcileFixedIncomePayments(state)) {
       pendingMigrationSave = true;
     }
 
     // Si los datos venían de la versión anterior, se guarda la versión migrada
     // (sin borrar nada) para que las nuevas categorías y los gastos fijos queden
-    // disponibles de inmediato.
+    // disponibles de inmediato. Este guardado interno no cuenta como cambio del
+    // usuario ni se sube a la nube.
     if (pendingMigrationSave) {
       pendingMigrationSave = false;
-      saveState();
+      saveState({ skipCloudPush: true, skipLocalTimestamp: true });
     }
 
     function loadState() {
@@ -1323,11 +1415,42 @@
       }
     }
 
-    function saveState() {
+    function buildStateFromRaw(parsed) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Formato inválido');
+      }
+      const customCategories = normalizeCustomCategories(parsed.customCategories);
+      const newState = {
+        baseBalance: Number(parsed.baseBalance) || 0,
+        savings: Array.isArray(parsed.savings) && parsed.savings.length > 0 ? parsed.savings : createDefaultState().savings,
+        expenses: normalizeExpenses(parsed.expenses, customCategories),
+        incomes: normalizeIncomes(parsed.incomes),
+        debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+        customCategories,
+        fixedExpenses: normalizeFixedExpenses(parsed.fixedExpenses, customCategories),
+        fixedIncomes: normalizeFixedIncomes(parsed.fixedIncomes),
+      };
+      reconcileFixedIncomePayments(newState);
+      return newState;
+    }
+
+    // Guarda siempre primero en localStorage. Si Supabase está configurado,
+    // programa un upsert a la nube con debounce (~1 segundo).
+    function saveState(options = {}) {
+      const opts = options || {};
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         showToast('No se pudo guardar en el navegador', 'error');
+      }
+      if (!opts.skipLocalTimestamp) {
+        syncMeta.lastLocalChangeAt = new Date().toISOString();
+        syncMeta.hasUnsyncedChanges = true;
+        saveSyncMeta();
+        updateSyncLastLabel();
+      }
+      if (!opts.skipCloudPush && isSupabaseConfigured()) {
+        scheduleCloudPush();
       }
     }
 
@@ -2811,7 +2934,7 @@
             </button>
           </div>
           <div class="flex items-center gap-2">
-            <input type="number" min="0" step="1" value="${acc.amount}" onchange="updateSavingExact('${acc.id}', this.value)" class="flex-1 bg-[#131A26] border border-[#1F2A3C] focus:border-electric rounded-lg px-3 py-1.5 text-sm font-bold text-emerald-400 outline-none" />
+            <input type="number" min="0" step="1" value="${acc.amount}" onchange="updateSavingExact('${acc.id}', this.value)" class="flex-1 min-w-0 w-full bg-[#131A26] border border-[#1F2A3C] focus:border-electric rounded-lg px-3 py-1.5 text-sm font-bold text-emerald-400 outline-none" />
             <button onclick="adjustSaving('${acc.id}', -50000)" class="px-2.5 py-1.5 rounded-lg bg-[#131A26] hover:bg-rose-500/15 border border-[#1F2A3C] text-xs font-semibold text-rose-300">-50k</button>
             <button onclick="adjustSaving('${acc.id}', 50000)" class="px-2.5 py-1.5 rounded-lg bg-[#131A26] hover:bg-emerald-500/15 border border-[#1F2A3C] text-xs font-semibold text-emerald-300">+50k</button>
           </div>
@@ -2843,6 +2966,573 @@
             </div>`;
         }).join('');
       }
+    }
+
+    // =========================================================================
+    // SINCRONIZACIÓN ENTRE DISPOSITIVOS (SUPABASE)
+    // =========================================================================
+    // Las credenciales (URL, anon/publishable key y Sync ID) se guardan solo en
+    // localStorage bajo SUPABASE_CONFIG_KEY, nunca dentro de `state`, por lo que
+    // no se incluyen en la exportación JSON ni en la nube.
+
+    function getEmptySupabaseConfig() {
+      return { url: '', anonKey: '', syncId: '' };
+    }
+
+    function loadSupabaseConfig() {
+      try {
+        const raw = localStorage.getItem(SUPABASE_CONFIG_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || typeof parsed !== 'object') return getEmptySupabaseConfig();
+        return {
+          url: typeof parsed.url === 'string' ? parsed.url.trim() : '',
+          anonKey: typeof parsed.anonKey === 'string' ? parsed.anonKey.trim() : '',
+          syncId: typeof parsed.syncId === 'string' ? parsed.syncId.trim() : '',
+        };
+      } catch (e) {
+        return getEmptySupabaseConfig();
+      }
+    }
+
+    function isSupabaseConfigured(cfg) {
+      const c = cfg || loadSupabaseConfig();
+      return Boolean(c && c.url && c.anonKey && c.syncId);
+    }
+
+    function loadSyncMeta() {
+      const empty = {
+        syncId: '',
+        lastLocalChangeAt: null,
+        lastRemoteUpdatedAt: null,
+        lastSyncedAt: null,
+        hasUnsyncedChanges: false,
+      };
+      try {
+        const raw = localStorage.getItem(SYNC_META_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || typeof parsed !== 'object') return empty;
+        return {
+          syncId: typeof parsed.syncId === 'string' ? parsed.syncId : '',
+          lastLocalChangeAt: typeof parsed.lastLocalChangeAt === 'string' ? parsed.lastLocalChangeAt : null,
+          lastRemoteUpdatedAt: typeof parsed.lastRemoteUpdatedAt === 'string' ? parsed.lastRemoteUpdatedAt : null,
+          lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
+          hasUnsyncedChanges: Boolean(parsed.hasUnsyncedChanges),
+        };
+      } catch (e) {
+        return empty;
+      }
+    }
+
+    function saveSyncMeta() {
+      try {
+        localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta));
+      } catch (e) {
+        // Sin espacio o almacenamiento bloqueado: la app sigue funcionando en local.
+      }
+    }
+
+    function formatSyncTimestamp(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      try {
+        return d.toLocaleString('es-CO', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (e) {
+        return d.toLocaleString();
+      }
+    }
+
+    const SYNC_STATUS_META = {
+      unconfigured: {
+        label: 'Sin configurar',
+        dot: 'bg-slate-500',
+        pill: 'text-slate-400 border-[#1F2A3C] bg-[#131A26] hover:bg-[#1F2A3C]/60',
+        badge: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
+        detail: 'Configura tu proyecto de Supabase para sincronizar entre dispositivos.',
+        detailClass: 'text-slate-400',
+      },
+      syncing: {
+        label: 'Sincronizando...',
+        dot: 'bg-electric animate-pulse',
+        pill: 'text-electric border-electric/40 bg-electric/10',
+        badge: 'bg-electric/15 text-electric border-electric/30',
+        detail: 'Sincronizando con Supabase...',
+        detailClass: 'text-electric',
+      },
+      synced: {
+        label: 'Sincronizado',
+        dot: 'bg-emerald-400',
+        pill: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
+        badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+        detail: 'Tus datos están sincronizados con Supabase.',
+        detailClass: 'text-slate-400',
+      },
+      offline: {
+        label: 'Sin conexión',
+        dot: 'bg-amber-400',
+        pill: 'text-amber-300 border-amber-500/30 bg-amber-500/10',
+        badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        detail: 'Sin conexión a internet. La app sigue funcionando en modo offline con tus datos locales.',
+        detailClass: 'text-amber-300',
+      },
+      error: {
+        label: 'Error',
+        dot: 'bg-rose-400',
+        pill: 'text-rose-300 border-rose-500/30 bg-rose-500/10',
+        badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        detail: 'Ocurrió un error al sincronizar.',
+        detailClass: 'text-rose-300',
+      },
+    };
+
+    function updateSyncLastLabel() {
+      const el = document.getElementById('syncLastSyncLabel');
+      if (!el) return;
+      if (!isSupabaseConfigured()) {
+        el.textContent = '';
+        return;
+      }
+      const parts = [];
+      if (syncMeta.lastSyncedAt) {
+        const label = formatSyncTimestamp(syncMeta.lastSyncedAt);
+        if (label) parts.push(`Última sincronización: ${label}`);
+      }
+      if (syncMeta.hasUnsyncedChanges) parts.push('Cambios locales pendientes por subir');
+      el.textContent = parts.join(' · ');
+    }
+
+    function setSyncStatus(status, detail) {
+      const key = SYNC_STATUS_META[status] ? status : 'unconfigured';
+      const meta = SYNC_STATUS_META[key];
+      const detailText = detail || meta.detail;
+
+      const pill = document.getElementById('syncStatusPill');
+      if (pill) {
+        pill.className = `shrink-0 flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-2xl border text-[11px] sm:text-xs font-semibold transition active:scale-95 ${meta.pill}`;
+        pill.title = `Sincronización: ${meta.label} — ${detailText}`;
+        pill.dataset.syncStatus = key;
+      }
+      const pillText = document.getElementById('syncStatusPillText');
+      if (pillText) pillText.textContent = meta.label;
+      const pillDot = document.getElementById('syncStatusDot');
+      if (pillDot) pillDot.className = `w-2 h-2 rounded-full ${meta.dot}`;
+
+      const badge = document.getElementById('syncCardBadge');
+      if (badge) {
+        badge.className = `shrink-0 self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold ${meta.badge}`;
+      }
+      const cardDot = document.getElementById('syncCardStatusDot');
+      if (cardDot) cardDot.className = `w-1.5 h-1.5 rounded-full ${meta.dot}`;
+      const cardText = document.getElementById('syncCardStatusText');
+      if (cardText) cardText.textContent = meta.label;
+
+      const detailEl = document.getElementById('syncCardStatusDetail');
+      if (detailEl) {
+        detailEl.textContent = detailText;
+        detailEl.className = `text-[11px] leading-relaxed ${meta.detailClass}`;
+      }
+      if (syncUiReady) updateSyncLastLabel();
+    }
+
+    function setSyncedStatus(detail) {
+      setSyncStatus('synced', detail || SYNC_STATUS_META.synced.detail);
+      updateSyncLastLabel();
+    }
+
+    function getSyncErrorDetail(err) {
+      if (!err) return 'Error desconocido';
+      if (typeof err === 'string') return err;
+      const parts = [err.message, err.details, err.hint, err.code]
+        .filter(part => typeof part === 'string' && part.trim())
+        .map(part => part.trim());
+      return parts.length ? parts.join(' · ') : String(err);
+    }
+
+    function handleSyncFailure(err, options = {}) {
+      const detail = getSyncErrorDetail(err);
+      console.error('[Supabase sync] Error:', err);
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      if (offline) {
+        setSyncStatus('offline', 'Sin conexión a internet. Tus cambios quedan guardados en este dispositivo y se subirán cuando vuelvas a conectarte.');
+      } else {
+        setSyncStatus('error', `Error de sincronización: ${detail}`);
+      }
+      if (options.toast) {
+        showToast(
+          offline ? 'Sin conexión: datos guardados localmente' : `Error de sincronización: ${detail}`,
+          'error'
+        );
+      }
+    }
+
+    function getSupabaseClient() {
+      const cfg = loadSupabaseConfig();
+      if (!cfg.url || !cfg.anonKey) return null;
+      const lib = window.supabase;
+      if (!lib || typeof lib.createClient !== 'function') return null;
+      const signature = `${cfg.url}|${cfg.anonKey}`;
+      if (!supabaseClient || supabaseClientSignature !== signature) {
+        supabaseClient = lib.createClient(cfg.url, cfg.anonKey, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+        });
+        supabaseClientSignature = signature;
+      }
+      return supabaseClient;
+    }
+
+    async function queryRemoteRow(cfg, client) {
+      const { data, error } = await client
+        .from(SUPABASE_TABLE)
+        .select('id, data, updated_at')
+        .eq('id', cfg.syncId)
+        .maybeSingle();
+      if (error) throw error;
+      return data || null;
+    }
+
+    async function pushSnapshot(cfg, client) {
+      const sentAt = new Date().toISOString();
+      const { error } = await client
+        .from(SUPABASE_TABLE)
+        .upsert({ id: cfg.syncId, data: state, updated_at: sentAt }, { onConflict: 'id' });
+      if (error) throw error;
+      syncMeta.syncId = cfg.syncId;
+      syncMeta.lastRemoteUpdatedAt = sentAt;
+      syncMeta.lastSyncedAt = sentAt;
+      syncMeta.hasUnsyncedChanges = false;
+      saveSyncMeta();
+      return sentAt;
+    }
+
+    function applyRemoteState(row) {
+      if (!row || !row.data || typeof row.data !== 'object' || Array.isArray(row.data)) {
+        throw new Error('El registro remoto no contiene un estado válido');
+      }
+      const cfg = loadSupabaseConfig();
+      state = buildStateFromRaw(row.data);
+      cancelExpenseEdit();
+      cancelFixedEdit();
+      cancelFixedIncomeEdit();
+      closeFixedIncomePaymentModal();
+      const remoteIso = row.updated_at || new Date().toISOString();
+      syncMeta.syncId = cfg.syncId;
+      syncMeta.lastRemoteUpdatedAt = remoteIso;
+      syncMeta.lastLocalChangeAt = remoteIso;
+      syncMeta.lastSyncedAt = new Date().toISOString();
+      syncMeta.hasUnsyncedChanges = false;
+      saveSyncMeta();
+      saveState({ skipCloudPush: true, skipLocalTimestamp: true });
+      renderAll();
+      updateSyncLastLabel();
+    }
+
+    // Serializa las operaciones de red para evitar condiciones de carrera entre
+    // el debounce de subida y una sincronización manual o automática.
+    function enqueueSync(task) {
+      const run = (syncOperation || Promise.resolve())
+        .catch(() => false)
+        .then(task);
+      syncOperation = run.catch(() => false);
+      return run;
+    }
+
+    function cancelScheduledCloudPush() {
+      if (syncDebounceTimer) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = null;
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!isSupabaseConfigured()) return;
+      cancelScheduledCloudPush();
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSyncStatus('offline', 'Sin conexión a internet. Los cambios quedan guardados en este dispositivo y se subirán al reconectar.');
+        return;
+      }
+      setSyncStatus('syncing', 'Guardando cambios en la nube...');
+      syncDebounceTimer = setTimeout(() => {
+        syncDebounceTimer = null;
+        enqueueSync(() => doPush({ manual: false }));
+      }, 1000);
+    }
+
+    async function doSyncNow(opts = {}) {
+      const cfg = loadSupabaseConfig();
+      if (!isSupabaseConfigured(cfg)) {
+        setSyncStatus('unconfigured');
+        return false;
+      }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSyncStatus('offline', 'Sin conexión a internet. Los datos locales siguen disponibles y se sincronizarán al reconectar.');
+        if (opts.manual) showToast('Sin conexión: se usarán los datos locales', 'info');
+        return false;
+      }
+      const client = getSupabaseClient();
+      if (!client) {
+        handleSyncFailure(new Error('No se pudo cargar la librería de Supabase. Revisa tu conexión e inténtalo de nuevo.'), { toast: Boolean(opts.manual) });
+        return false;
+      }
+      setSyncStatus('syncing', 'Consultando la nube...');
+      try {
+        const row = await queryRemoteRow(cfg, client);
+        if (!row) {
+          // La fila aún no existe: se conservan los datos locales y se crea en la nube.
+          await pushSnapshot(cfg, client);
+          setSyncedStatus('La fila no existía en la nube: se creó con tus datos locales.');
+          if (opts.manual) showToast('Datos locales subidos a la nube');
+          return true;
+        }
+
+        const localMs = Date.parse(syncMeta.lastLocalChangeAt || '') || 0;
+        const baseRemoteMs = Date.parse(syncMeta.lastRemoteUpdatedAt || '') || 0;
+        const remoteMs = Date.parse(row.updated_at || '') || 0;
+        const remoteChanged = baseRemoteMs === 0 ? true : remoteMs > baseRemoteMs + 500;
+        const localChanged = Boolean(syncMeta.hasUnsyncedChanges);
+
+        let action = 'none';
+        if (remoteChanged && !localChanged) action = 'pull';
+        else if (!remoteChanged && localChanged) action = 'push';
+        else if (remoteChanged && localChanged) action = remoteMs > localMs + 500 ? 'pull' : 'push';
+
+        if (action === 'pull') {
+          applyRemoteState(row);
+          setSyncedStatus('Datos actualizados desde la nube.');
+          if (opts.manual || opts.startup) showToast('Datos actualizados desde la nube', 'info');
+          return true;
+        }
+        if (action === 'push') {
+          await pushSnapshot(cfg, client);
+          setSyncedStatus(opts.manual ? 'Datos locales subidos a la nube.' : 'Cambios guardados en la nube.');
+          if (opts.manual) showToast('Datos locales subidos a la nube');
+          return true;
+        }
+
+        syncMeta.syncId = cfg.syncId;
+        syncMeta.lastRemoteUpdatedAt = row.updated_at || syncMeta.lastRemoteUpdatedAt;
+        syncMeta.lastSyncedAt = new Date().toISOString();
+        syncMeta.hasUnsyncedChanges = false;
+        saveSyncMeta();
+        setSyncedStatus();
+        if (opts.manual) showToast('Todo está sincronizado');
+        return true;
+      } catch (err) {
+        handleSyncFailure(err, { toast: Boolean(opts.manual) });
+        return false;
+      }
+    }
+
+    async function doPush(opts = {}) {
+      const cfg = loadSupabaseConfig();
+      if (!isSupabaseConfigured(cfg)) {
+        setSyncStatus('unconfigured');
+        return false;
+      }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSyncStatus('offline', 'Sin conexión a internet. Los cambios quedan guardados en este dispositivo y se subirán al reconectar.');
+        if (opts.manual) showToast('Sin conexión: los datos quedan guardados localmente', 'info');
+        return false;
+      }
+      const client = getSupabaseClient();
+      if (!client) {
+        handleSyncFailure(new Error('No se pudo cargar la librería de Supabase. Revisa tu conexión e inténtalo de nuevo.'), { toast: Boolean(opts.manual) });
+        return false;
+      }
+      setSyncStatus('syncing', opts.manual ? 'Subiendo datos locales a la nube...' : 'Guardando cambios en la nube...');
+      try {
+        await pushSnapshot(cfg, client);
+        setSyncedStatus(opts.manual ? 'Datos locales subidos a la nube.' : 'Cambios guardados en la nube.');
+        if (opts.manual) showToast('Datos locales subidos a la nube');
+        return true;
+      } catch (err) {
+        handleSyncFailure(err, { toast: Boolean(opts.manual) });
+        return false;
+      }
+    }
+
+    async function doPull(opts = {}) {
+      const cfg = loadSupabaseConfig();
+      if (!isSupabaseConfigured(cfg)) {
+        setSyncStatus('unconfigured');
+        return false;
+      }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSyncStatus('offline', 'Sin conexión a internet. No se pudo descargar de la nube; se conservan tus datos locales.');
+        if (opts.manual) showToast('Sin conexión: no se pudo descargar de la nube', 'error');
+        return false;
+      }
+      const client = getSupabaseClient();
+      if (!client) {
+        handleSyncFailure(new Error('No se pudo cargar la librería de Supabase. Revisa tu conexión e inténtalo de nuevo.'), { toast: Boolean(opts.manual) });
+        return false;
+      }
+      setSyncStatus('syncing', 'Descargando datos de la nube...');
+      try {
+        const row = await queryRemoteRow(cfg, client);
+        if (!row) {
+          setSyncedStatus(`Aún no hay datos en la nube para el Sync ID "${cfg.syncId}". Se conservan tus datos locales.`);
+          if (opts.manual) showToast('No hay datos en la nube para ese Sync ID', 'info');
+          return false;
+        }
+        applyRemoteState(row);
+        setSyncedStatus('Datos descargados de la nube.');
+        if (opts.manual) showToast('Datos descargados de la nube');
+        return true;
+      } catch (err) {
+        handleSyncFailure(err, { toast: Boolean(opts.manual) });
+        return false;
+      }
+    }
+
+    function syncNow() {
+      const cfg = loadSupabaseConfig();
+      if (!isSupabaseConfigured(cfg)) {
+        showToast('Configura primero tu proyecto de Supabase', 'info');
+        setSyncStatus('unconfigured');
+        return Promise.resolve(false);
+      }
+      cancelScheduledCloudPush();
+      return enqueueSync(() => doSyncNow({ manual: true }));
+    }
+
+    function uploadLocalToCloud() {
+      const cfg = loadSupabaseConfig();
+      if (!isSupabaseConfigured(cfg)) {
+        showToast('Configura primero tu proyecto de Supabase', 'info');
+        setSyncStatus('unconfigured');
+        return Promise.resolve(false);
+      }
+      cancelScheduledCloudPush();
+      return enqueueSync(() => doPush({ manual: true }));
+    }
+
+    function confirmDownloadFromCloud() {
+      const cfg = loadSupabaseConfig();
+      if (!isSupabaseConfigured(cfg)) {
+        showToast('Configura primero tu proyecto de Supabase', 'info');
+        setSyncStatus('unconfigured');
+        return;
+      }
+      openCustomModal({
+        title: '¿Descargar datos de la nube?',
+        message: `Se reemplazarán los datos guardados en este dispositivo por los de la nube (Sync ID: "${cfg.syncId}"). Si tienes cambios locales sin subir, se perderán. Te recomendamos exportar un respaldo JSON antes.`,
+        confirmText: 'Sí, descargar',
+        cancelText: 'Cancelar',
+        onConfirm: () => {
+          cancelScheduledCloudPush();
+          enqueueSync(() => doPull({ manual: true }));
+        }
+      });
+    }
+
+    function handleSupabaseConnect(e) {
+      if (e) e.preventDefault();
+      const urlInput = document.getElementById('supabaseUrl');
+      const keyInput = document.getElementById('supabaseAnonKey');
+      const idInput = document.getElementById('supabaseSyncId');
+      const rawUrl = (urlInput ? urlInput.value : '').trim();
+      const anonKey = (keyInput ? keyInput.value : '').trim();
+      const syncId = (idInput ? idInput.value : '').trim();
+
+      if (!rawUrl || !anonKey || !syncId) {
+        showToast('Completa la URL, la key y el código de sincronización', 'error');
+        return;
+      }
+
+      let normalizedUrl = '';
+      try {
+        const parsedUrl = new URL(rawUrl);
+        if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') throw new Error('Protocolo inválido');
+        normalizedUrl = rawUrl.replace(/\/+$/, '');
+      } catch (err) {
+        showToast('La URL de Supabase no es válida (ej: https://tuproyecto.supabase.co)', 'error');
+        return;
+      }
+
+      if (/\s/.test(syncId) || syncId.length < 3 || syncId.length > 120) {
+        showToast('El código de sincronización no puede tener espacios y debe tener entre 3 y 120 caracteres', 'error');
+        return;
+      }
+
+      const prev = loadSupabaseConfig();
+      const scopeChanged = prev.url !== normalizedUrl || prev.syncId !== syncId;
+      const newConfig = { url: normalizedUrl, anonKey, syncId };
+      try {
+        localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify(newConfig));
+      } catch (err) {
+        showToast('No se pudo guardar la configuración en este navegador', 'error');
+        return;
+      }
+
+      // Forzar la recreación del cliente con las nuevas credenciales y evitar
+      // que un debounce pendiente del proyecto anterior se dispare con el nuevo.
+      cancelScheduledCloudPush();
+      supabaseClient = null;
+      supabaseClientSignature = '';
+
+      if (scopeChanged) {
+        // Proyecto o Sync ID distinto: se reinicia el seguimiento remoto.
+        syncMeta = {
+          ...loadSyncMeta(),
+          syncId,
+          lastRemoteUpdatedAt: null,
+          lastSyncedAt: null,
+        };
+      } else {
+        syncMeta.syncId = syncId;
+      }
+      saveSyncMeta();
+
+      if (urlInput) urlInput.value = normalizedUrl;
+      if (idInput) idInput.value = syncId;
+      updateSyncLastLabel();
+      showToast('Configuración guardada. Conectando con Supabase...', 'info');
+      enqueueSync(() => doSyncNow({ manual: true, fromConnect: true }));
+    }
+
+    function scrollToSyncCard() {
+      if (currentTab !== 'ajustes') openTab('ajustes');
+      setTimeout(() => {
+        const card = document.getElementById('supabaseSyncCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+
+    function initSupabaseSync() {
+      const cfg = loadSupabaseConfig();
+      const urlInput = document.getElementById('supabaseUrl');
+      const keyInput = document.getElementById('supabaseAnonKey');
+      const idInput = document.getElementById('supabaseSyncId');
+      if (urlInput) urlInput.value = cfg.url || '';
+      if (keyInput) keyInput.value = cfg.anonKey || '';
+      if (idInput) idInput.value = cfg.syncId || '';
+      syncUiReady = true;
+
+      if (!syncListenersReady) {
+        syncListenersReady = true;
+        window.addEventListener('online', () => {
+          if (!isSupabaseConfigured()) return;
+          enqueueSync(() => doSyncNow({ manual: false, fromReconnect: true }));
+        });
+        window.addEventListener('offline', () => {
+          if (!isSupabaseConfigured()) return;
+          setSyncStatus('offline', 'Sin conexión a internet. La app sigue funcionando en modo offline con tus datos locales.');
+        });
+      }
+
+      if (!isSupabaseConfigured(cfg)) {
+        setSyncStatus('unconfigured');
+        updateSyncLastLabel();
+        return;
+      }
+
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSyncStatus('offline', 'Sin conexión a internet. La app sigue funcionando con tus datos locales y se sincronizará al reconectar.');
+        updateSyncLastLabel();
+        return;
+      }
+
+      enqueueSync(() => doSyncNow({ manual: false, startup: true }));
     }
 
     // =========================================================================
@@ -3073,6 +3763,9 @@
       document.getElementById('incDate').value = today;
       document.getElementById('debtDate').value = today;
       openTab('resumen');
+
+      // Cargar configuración de Supabase y sincronizar automáticamente si está configurado.
+      initSupabaseSync();
 
       // Estado inicial del botón de instalación PWA.
       updateInstallButton();
