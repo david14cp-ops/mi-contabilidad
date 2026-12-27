@@ -157,25 +157,29 @@
 
     <!-- Navegación Desktop (Tabs superiores) -->
     <nav class="hidden md:flex items-center gap-1.5 bg-[#131A26] border border-[#1F2A3C] p-1.5 rounded-2xl mb-6">
-      <button data-tab="resumen" onclick="openTab('resumen')" class="nav-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition flex items-center justify-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <button data-tab="resumen" onclick="openTab('resumen')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         Resumen
       </button>
-      <button data-tab="gastos" onclick="openTab('gastos')" class="nav-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition flex items-center justify-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <button data-tab="gastos" onclick="openTab('gastos')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         Gastos
       </button>
-      <button data-tab="ingresos" onclick="openTab('ingresos')" class="nav-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition flex items-center justify-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Fantasía / Ingresos
+      <button data-tab="fijos" onclick="openTab('fijos')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="xl:hidden">Fijos</span><span class="hidden xl:inline">Gastos fijos</span>
       </button>
-      <button data-tab="deudas" onclick="openTab('deudas')" class="nav-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition flex items-center justify-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      <button data-tab="ingresos" onclick="openTab('ingresos')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="xl:hidden">Ingresos</span><span class="hidden xl:inline">Fantasía / Ingresos</span>
+      </button>
+      <button data-tab="deudas" onclick="openTab('deudas')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
         Me deben
       </button>
-      <button data-tab="ajustes" onclick="openTab('ajustes')" class="nav-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition flex items-center justify-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Ahorros y Ajustes
+      <button data-tab="ajustes" onclick="openTab('ajustes')" class="nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="xl:hidden">Ahorros</span><span class="hidden xl:inline">Ahorros y Ajustes</span>
       </button>
     </nav>
 
@@ -276,7 +280,7 @@
               <span id="donutTotalText" class="text-base font-bold text-white mt-0.5">$ 0</span>
             </div>
           </div>
-          <p class="text-[11px] text-slate-500 text-center mt-2">Auto, suscripciones, mercado, antojos y otros</p>
+          <p class="text-[11px] text-slate-500 text-center mt-2">Tus categorías dinámicas y los gastos del mes</p>
         </div>
 
         <!-- Barras de progreso por categoría -->
@@ -315,15 +319,11 @@
           </button>
         </div>
 
-        <!-- Chips de acceso rápido -->
+        <!-- Chips de acceso rápido (se generan desde el catálogo dinámico) -->
         <div class="mb-4">
           <p class="text-[11px] text-slate-400 mb-2">Accesos rápidos:</p>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="quickFillExpense('Auto', 'Gasolina')" class="px-3 py-1.5 rounded-full bg-[#0B0F17] hover:bg-electric/15 border border-[#1F2A3C] hover:border-electric/40 text-xs text-slate-200 transition">⛽ Gasolina</button>
-            <button type="button" onclick="quickFillExpense('Auto', 'Taller / Mecánico')" class="px-3 py-1.5 rounded-full bg-[#0B0F17] hover:bg-electric/15 border border-[#1F2A3C] hover:border-electric/40 text-xs text-slate-200 transition">🔧 Taller / Mecánico</button>
-            <button type="button" onclick="quickFillExpense('Comida y Mercado', 'Mercado')" class="px-3 py-1.5 rounded-full bg-[#0B0F17] hover:bg-electric/15 border border-[#1F2A3C] hover:border-electric/40 text-xs text-slate-200 transition">🛒 Mercado</button>
-            <button type="button" onclick="quickFillExpense('Calle / Antojos', 'Refresco / Papas')" class="px-3 py-1.5 rounded-full bg-[#0B0F17] hover:bg-electric/15 border border-[#1F2A3C] hover:border-electric/40 text-xs text-slate-200 transition">🥤 Refresco / Papas</button>
-            <button type="button" onclick="quickFillExpense('Suscripciones', 'Suscripción plataforma')" class="px-3 py-1.5 rounded-full bg-[#0B0F17] hover:bg-electric/15 border border-[#1F2A3C] hover:border-electric/40 text-xs text-slate-200 transition">📺 Suscripción</button>
+          <div id="quickExpenseChips" class="flex gap-2 overflow-x-auto pb-1.5 -mx-1 px-1">
+            <!-- Render dinámico -->
           </div>
         </div>
 
@@ -335,12 +335,11 @@
           <div>
             <label class="block text-xs text-slate-400 mb-1">Categoría *</label>
             <select id="expCategory" required class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
-              <option value="Auto">🚗 Auto</option>
-              <option value="Suscripciones">📺 Suscripciones</option>
-              <option value="Comida y Mercado">🛒 Comida y Mercado</option>
-              <option value="Calle / Antojos">🍟 Calle / Antojos</option>
-              <option value="Otros">📦 Otros</option>
+              <!-- Opciones dinámicas -->
             </select>
+            <button type="button" onclick="openCategoryModal('expense')" class="mt-1.5 text-[11px] text-electric hover:underline font-medium">
+              + Nueva categoría
+            </button>
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Subcategoría / Nota *</label>
@@ -377,11 +376,7 @@
           <div class="flex items-center gap-2">
             <select id="filterExpenseCategory" onchange="renderExpensesTab()" class="bg-[#0B0F17] border border-[#1F2A3C] rounded-xl px-3 py-1.5 text-xs text-slate-200 outline-none">
               <option value="ALL">Todas las categorías</option>
-              <option value="Auto">🚗 Auto</option>
-              <option value="Suscripciones">📺 Suscripciones</option>
-              <option value="Comida y Mercado">🛒 Comida y Mercado</option>
-              <option value="Calle / Antojos">🍟 Calle / Antojos</option>
-              <option value="Otros">📦 Otros</option>
+              <!-- Opciones dinámicas -->
             </select>
             <span id="expenseFilteredTotal" class="text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2.5 py-1.5 rounded-xl whitespace-nowrap">$ 0</span>
           </div>
@@ -393,7 +388,109 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- PESTAÑA 3: INGRESOS / FANTASÍA IMPRESA                       -->
+    <!-- PESTAÑA 3: GASTOS FIJOS MENSUALES                            -->
+    <!-- ============================================================ -->
+    <section id="tab-fijos" class="tab-content hidden fade-in space-y-5">
+
+      <!-- Resumen: total mensual comprometido + desglose por categoría -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 relative overflow-hidden bg-gradient-to-br from-[#131A26] via-[#131A26] to-[#0E1B33] border border-electric/35 rounded-3xl p-5 sm:p-6 shadow-xl shadow-black/40">
+          <div class="absolute -right-10 -top-10 w-40 h-40 bg-electric/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-electric/15 border border-electric/30 text-electric text-xs font-semibold mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-electric animate-pulse"></span>
+              Compromisos recurrentes
+            </div>
+            <p class="text-sm text-slate-400 font-medium">Total mensual comprometido</p>
+            <h2 id="fixedTotalMonthly" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-1">$ 0</h2>
+            <p id="fixedCountLabel" class="text-xs text-slate-400 mt-2">0 gastos fijos activos</p>
+
+            <div class="mt-4 bg-[#0B0F17]/70 border border-[#1F2A3C] rounded-2xl p-3.5">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span id="fixedRegisteredLabel">Registrado este mes</span>
+                <span id="fixedRegisteredPct" class="text-electric font-medium">0%</span>
+              </div>
+              <p id="fixedRegisteredTotal" class="text-lg font-bold text-white">$ 0</p>
+              <div class="w-full h-2 rounded-full bg-[#131A26] overflow-hidden mt-2">
+                <div id="fixedRegisteredBar" class="h-full rounded-full bg-electric transition-all duration-500" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold text-white">Desglose por categoría</h3>
+            <span id="fixedMonthBadge" class="text-[11px] text-slate-400 bg-[#0B0F17] px-2.5 py-1 rounded-full border border-[#1F2A3C]">Mes</span>
+          </div>
+          <div id="fixedCategoryBreakdown" class="space-y-4">
+            <!-- Render dinámico -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de gasto fijo -->
+      <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 id="fixedFormTitle" class="text-base font-bold text-white">Agregar gasto fijo mensual</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Suscripciones, arriendo, internet o cualquier pago recurrente.</p>
+          </div>
+          <button id="cancelFixedEditBtn" onclick="cancelFixedEdit()" class="hidden shrink-0 text-xs text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-[#0B0F17] border border-[#1F2A3C]">
+            Cancelar edición
+          </button>
+        </div>
+
+        <form id="fixedForm" onsubmit="handleFixedSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div class="lg:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">Nombre *</label>
+            <input id="fixedName" type="text" required maxlength="40" placeholder="Ej: Spotify, Mercado, Internet" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Monto (COP) *</label>
+            <input id="fixedAmount" type="number" min="1" step="1" required placeholder="Ej: 25000" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">Categoría *</label>
+            <select id="fixedCategory" required class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
+              <!-- Opciones dinámicas -->
+            </select>
+            <button type="button" onclick="openCategoryModal('fixed')" class="mt-1.5 text-[11px] text-electric hover:underline font-medium">
+              + Nueva categoría
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Día de pago *</label>
+            <select id="fixedDay" required class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
+              <!-- Opciones 1-31 dinámicas -->
+            </select>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-6">
+            <label class="block text-xs text-slate-400 mb-1">Notas (opcional)</label>
+            <input id="fixedNotes" type="text" maxlength="80" placeholder="Ej: Plan familiar, se cobra con tarjeta Nu" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-6 flex justify-end mt-1">
+            <button id="fixedSubmitBtn" type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-electric hover:bg-electricHover text-white text-sm font-semibold transition shadow-lg shadow-electric/20 active:scale-95">
+              Guardar gasto fijo
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de gastos fijos -->
+      <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-semibold text-white">Mis gastos fijos</h3>
+          <span id="fixedListCountBadge" class="text-xs text-slate-400">0 registros</span>
+        </div>
+        <div id="fixedListContainer" class="space-y-3">
+          <!-- Render dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PESTAÑA 4: INGRESOS / FANTASÍA IMPRESA                       -->
     <!-- ============================================================ -->
     <section id="tab-ingresos" class="tab-content hidden fade-in space-y-5">
       <!-- Resumen Fantasía Impresa -->
@@ -424,7 +521,10 @@
             <label class="block text-xs text-slate-400 mb-1">Tipo de ingreso *</label>
             <select id="incType" required class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
               <option value="Fantasía Impresa">🖨️ Fantasía Impresa</option>
-              <option value="Otro ingreso">💵 Otro ingreso (Salario, extra)</option>
+              <option value="Sueldo">💼 Sueldo</option>
+              <option value="Ventas">🛍️ Ventas</option>
+              <option value="Reembolsos">↩️ Reembolsos</option>
+              <option value="Otros">💵 Otros</option>
             </select>
           </div>
           <div>
@@ -554,6 +654,22 @@
         </form>
       </div>
 
+      <!-- Categorías de gastos -->
+      <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Categorías de gastos</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Catálogo dinámico. Puedes crear y eliminar tus propias categorías.</p>
+          </div>
+          <button type="button" onclick="openCategoryModal('settings')" class="shrink-0 px-4 py-2 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/30 text-electric text-xs font-semibold transition active:scale-95">
+            + Nueva categoría
+          </button>
+        </div>
+        <div id="categoriesSettingsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Render dinámico -->
+        </div>
+      </div>
+
       <!-- Respaldo y Exportación -->
       <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-5">
         <h2 class="text-base font-bold text-white mb-1">Respaldo y datos</h2>
@@ -587,7 +703,7 @@
 
   <!-- Barra de navegación inferior (Mobile First) -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B0F17]/95 backdrop-blur-lg border-t border-[#1F2A3C] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
-    <div class="grid grid-cols-5 gap-1">
+    <div class="grid grid-cols-6 gap-1">
       <button data-tab="resumen" onclick="openTab('resumen')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         Resumen
@@ -595,6 +711,10 @@
       <button data-tab="gastos" onclick="openTab('gastos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         Gastos
+      </button>
+      <button data-tab="fijos" onclick="openTab('fijos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Fijos
       </button>
       <button data-tab="ingresos" onclick="openTab('ingresos')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -627,6 +747,45 @@
     </div>
   </div>
 
+  <!-- Modal para crear una categoría personalizada -->
+  <div id="categoryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl max-w-sm w-full p-5 shadow-2xl fade-in">
+      <h3 class="text-base font-bold text-white mb-1">Nueva categoría</h3>
+      <p class="text-xs text-slate-400 mb-4">Elige nombre, emoji y color. Se guardará en tu navegador.</p>
+      <form id="newCategoryForm" onsubmit="handleCategorySubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Nombre *</label>
+          <input id="newCategoryName" type="text" required maxlength="30" placeholder="Ej: Mascotas" oninput="updateCategoryPreview()" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Emoji *</label>
+            <input id="newCategoryEmoji" type="text" required maxlength="8" value="🏷️" placeholder="Ej: 🐶" oninput="updateCategoryPreview()" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Color *</label>
+            <div class="flex items-center gap-2">
+              <input id="newCategoryColor" type="color" value="#3B82F6" oninput="updateCategoryPreview()" class="h-[42px] w-12 shrink-0 rounded-xl bg-[#0B0F17] border border-[#1F2A3C] cursor-pointer p-0.5" />
+              <span id="newCategoryColorValue" class="text-xs text-slate-300 font-mono">#3B82F6</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3 flex items-center gap-3">
+          <div id="newCategoryPreviewIcon" class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0" style="background: #3B82F622;">🏷️</div>
+          <span id="newCategoryPreviewName" class="text-sm font-medium text-slate-200 truncate">Vista previa</span>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button type="button" onclick="closeCategoryModal()" class="px-4 py-2 rounded-xl bg-[#0B0F17] border border-[#1F2A3C] text-xs font-semibold text-slate-300 hover:text-white transition">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-electric hover:bg-electricHover text-xs font-semibold text-white transition">
+            Guardar categoría
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Contenedor de Toasts -->
   <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -636,16 +795,105 @@
     // =========================================================================
     const STORAGE_KEY = 'mi_contabilidad_cop_v1';
 
-    const CATEGORIES = [
-      { id: 'Auto', label: 'Auto', icon: '🚗', color: '#3B82F6', hint: 'Gasolina, taller, mecánico' },
-      { id: 'Suscripciones', label: 'Suscripciones', icon: '📺', color: '#8B5CF6', hint: 'Streaming, Game Pass, apps' },
-      { id: 'Comida y Mercado', label: 'Comida y Mercado', icon: '🛒', color: '#10B981', hint: 'Mercado, almuerzos' },
-      { id: 'Calle / Antojos', label: 'Calle / Antojos', icon: '🍟', color: '#F59E0B', hint: 'Refrescos, papas, snacks' },
-      { id: 'Otros', label: 'Otros', icon: '📦', color: '#64748B', hint: 'Varios' },
+    // Catálogo base de categorías de gastos. Las personalizadas se guardan en
+    // state.customCategories (y por tanto también en localStorage y en el JSON).
+    const DEFAULT_CATEGORIES = [
+      { id: 'Gasolina', label: 'Gasolina', icon: '⛽', color: '#3B82F6', hint: 'Combustible', custom: false },
+      { id: 'Taller / Mecánico', label: 'Taller / Mecánico', icon: '🔧', color: '#0EA5E9', hint: 'Mantenimiento y reparaciones', custom: false },
+      { id: 'Peajes / Parqueadero', label: 'Peajes / Parqueadero', icon: '🛣️', color: '#6366F1', hint: 'Peajes y parqueaderos', custom: false },
+      { id: 'Mercado / Comida', label: 'Mercado / Comida', icon: '🛒', color: '#10B981', hint: 'Mercado, almuerzos', custom: false },
+      { id: 'Restaurantes / Domicilios', label: 'Restaurantes / Domicilios', icon: '🍽️', color: '#F97316', hint: 'Restaurantes y domicilios', custom: false },
+      { id: 'Antojos / Calle', label: 'Antojos / Calle', icon: '🍟', color: '#F59E0B', hint: 'Snacks, refrescos, calle', custom: false },
+      { id: 'Suscripciones / Plataformas', label: 'Suscripciones / Plataformas', icon: '📺', color: '#8B5CF6', hint: 'Streaming, apps, juegos', custom: false },
+      { id: 'Servicios / Hogar', label: 'Servicios / Hogar', icon: '🏠', color: '#14B8A6', hint: 'Luz, agua, gas, aseo', custom: false },
+      { id: 'Arriendo / Administración', label: 'Arriendo / Administración', icon: '🏢', color: '#0D9488', hint: 'Arriendo y administración', custom: false },
+      { id: 'Celular / Internet', label: 'Celular / Internet', icon: '📱', color: '#06B6D4', hint: 'Plan móvil e internet', custom: false },
+      { id: 'Salud / Farmacia', label: 'Salud / Farmacia', icon: '💊', color: '#EF4444', hint: 'Medicinas, citas, salud', custom: false },
+      { id: 'Ropa / Personal', label: 'Ropa / Personal', icon: '👕', color: '#EC4899', hint: 'Ropa y cuidado personal', custom: false },
+      { id: 'Entretenimiento / Ocio', label: 'Entretenimiento / Ocio', icon: '🎬', color: '#A855F7', hint: 'Salidas, cine, planes', custom: false },
+      { id: 'Educación / Cursos', label: 'Educación / Cursos', icon: '🎓', color: '#2563EB', hint: 'Matrículas, cursos, libros', custom: false },
+      { id: 'Negocio / Insumos', label: 'Negocio / Insumos', icon: '📦', color: '#0D9488', hint: 'Materiales e insumos', custom: false },
+      { id: 'Otros / Imprevistos', label: 'Otros / Imprevistos', icon: '🧾', color: '#64748B', hint: 'Varios e imprevistos', custom: false },
     ];
 
+    const FALLBACK_CATEGORY_ID = 'Otros / Imprevistos';
+
+    // Equivalencias de las categorías antiguas para migrar datos existentes
+    // de localStorage sin perder ni romper nada.
+    const LEGACY_CATEGORY_MAP = {
+      'Auto': 'Gasolina',
+      'Suscripciones': 'Suscripciones / Plataformas',
+      'Comida y Mercado': 'Mercado / Comida',
+      'Calle / Antojos': 'Antojos / Calle',
+      'Otros': 'Otros / Imprevistos',
+    };
+
+    const INCOME_TYPES = [
+      { id: 'Fantasía Impresa', icon: '🖨️' },
+      { id: 'Sueldo', icon: '💼' },
+      { id: 'Ventas', icon: '🛍️' },
+      { id: 'Reembolsos', icon: '↩️' },
+      { id: 'Otros', icon: '💵' },
+    ];
+
+    function safeCategoryColor(color) {
+      return /^#[0-9a-f]{6}$/i.test(String(color || '')) ? String(color) : '#3B82F6';
+    }
+
+    function normalizeCustomCategories(list) {
+      if (!Array.isArray(list)) return [];
+      const seen = new Set(DEFAULT_CATEGORIES.map(c => c.id));
+      const result = [];
+      list.forEach(c => {
+        if (!c || typeof c !== 'object' || !c.id || !c.label) return;
+        const id = String(c.id);
+        if (seen.has(id)) return;
+        seen.add(id);
+        result.push({
+          id,
+          label: String(c.label).trim().slice(0, 30) || 'Categoría',
+          icon: (typeof c.icon === 'string' && c.icon.trim()) ? c.icon.trim().slice(0, 8) : '🏷️',
+          color: safeCategoryColor(c.color),
+          hint: 'Personalizada',
+          custom: true,
+        });
+      });
+      return result;
+    }
+
+    function resolveCategoryForList(catId, customCategories) {
+      const normalized = LEGACY_CATEGORY_MAP[catId] || catId;
+      const all = [...DEFAULT_CATEGORIES, ...(customCategories || [])];
+      return all.some(c => c.id === normalized) ? normalized : FALLBACK_CATEGORY_ID;
+    }
+
+    function getAllCategories() {
+      return [...DEFAULT_CATEGORIES, ...((state && state.customCategories) || [])];
+    }
+
+    function resolveCategoryId(catId) {
+      return resolveCategoryForList(catId, (state && state.customCategories) || []);
+    }
+
     function getCategoryMeta(catId) {
-      return CATEGORIES.find(c => c.id === catId) || CATEGORIES[4];
+      const all = getAllCategories();
+      const resolved = resolveCategoryId(catId);
+      return all.find(c => c.id === resolved) || all[all.length - 1];
+    }
+
+    function getIncomeMeta(type) {
+      return INCOME_TYPES.find(t => t.id === type) || { id: type || 'Otros', icon: '💵' };
+    }
+
+    function buildCategoryOptions(selectedValue, includeAll = false) {
+      const cats = getAllCategories();
+      let html = '';
+      if (includeAll) {
+        html += `<option value="ALL"${selectedValue === 'ALL' ? ' selected' : ''}>Todas las categorías</option>`;
+      }
+      const selected = cats.some(c => c.id === selectedValue) ? selectedValue : FALLBACK_CATEGORY_ID;
+      html += cats.map(c => `<option value="${escapeHtml(c.id)}"${c.id === selected ? ' selected' : ''}>${c.icon} ${escapeHtml(c.label)}</option>`).join('');
+      return html;
     }
 
     function getTodayISO() {
@@ -700,26 +948,98 @@
         expenses: [],
         incomes: [],
         debts: [],
+        customCategories: [],
+        fixedExpenses: [],
       };
     }
 
+    function normalizeExpenses(list, customCategories) {
+      return (Array.isArray(list) ? list : [])
+        .filter(e => e && typeof e === 'object')
+        .map(e => ({
+          ...e,
+          category: resolveCategoryForList(e.category, customCategories),
+        }));
+    }
+
+    function normalizeIncomes(list) {
+      return (Array.isArray(list) ? list : [])
+        .filter(i => i && typeof i === 'object')
+        .map(i => ({
+          ...i,
+          type: i.type === 'Otro ingreso' ? 'Otros' : (i.type || 'Otros'),
+        }));
+    }
+
+    function normalizeFixedExpenses(list, customCategories) {
+      return (Array.isArray(list) ? list : [])
+        .filter(f => f && typeof f === 'object')
+        .map(f => {
+          const day = Math.round(Number(f.day) || 1);
+          return {
+            id: f.id || generateId(),
+            name: String(f.name || '').trim() || 'Gasto fijo',
+            amount: Math.round(Number(f.amount) || 0),
+            category: resolveCategoryForList(f.category, customCategories),
+            day: Math.min(31, Math.max(1, day)),
+            notes: typeof f.notes === 'string' ? f.notes : '',
+            registeredMonths: Array.isArray(f.registeredMonths) ? f.registeredMonths.filter(m => typeof m === 'string') : [],
+          };
+        });
+    }
+
+    function getFixedExpenseDate(ym, day) {
+      const [y, m] = ym.split('-').map(Number);
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const safeDay = Math.min(Math.max(1, Math.round(Number(day) || 1)), daysInMonth);
+      return `${ym}-${String(safeDay).padStart(2, '0')}`;
+    }
+
+    let pendingMigrationSave = false;
     let state = loadState();
     let selectedMonth = getCurrentMonthISO();
     let currentTab = 'resumen';
     let editingExpenseId = null;
+    let editingFixedId = null;
     let modalCallback = null;
+    let categoryModalSource = 'expense';
+
+    // Si los datos venían de la versión anterior, se guarda la versión migrada
+    // (sin borrar nada) para que las nuevas categorías y los gastos fijos queden
+    // disponibles de inmediato.
+    if (pendingMigrationSave) {
+      pendingMigrationSave = false;
+      saveState();
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
+        const customCategories = normalizeCustomCategories(parsed.customCategories);
+        const rawExpenses = Array.isArray(parsed.expenses) ? parsed.expenses : [];
+        const rawIncomes = Array.isArray(parsed.incomes) ? parsed.incomes : [];
+        const rawFixed = Array.isArray(parsed.fixedExpenses) ? parsed.fixedExpenses : [];
+        const expenses = normalizeExpenses(rawExpenses, customCategories);
+        const incomes = normalizeIncomes(rawIncomes);
+        const fixedExpenses = normalizeFixedExpenses(rawFixed, customCategories);
+
+        const migrated = !Array.isArray(parsed.customCategories)
+          || !Array.isArray(parsed.fixedExpenses)
+          || JSON.stringify(rawExpenses) !== JSON.stringify(expenses)
+          || JSON.stringify(rawIncomes) !== JSON.stringify(incomes)
+          || JSON.stringify(rawFixed) !== JSON.stringify(fixedExpenses);
+        if (migrated) pendingMigrationSave = true;
+
         return {
           baseBalance: Number(parsed.baseBalance) || 0,
           savings: Array.isArray(parsed.savings) && parsed.savings.length > 0 ? parsed.savings : createDefaultState().savings,
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
-          incomes: Array.isArray(parsed.incomes) ? parsed.incomes : [],
+          expenses,
+          incomes,
           debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+          customCategories,
+          fixedExpenses,
         };
       } catch (e) {
         return createDefaultState();
@@ -763,6 +1083,7 @@
       document.getElementById('modalCancelBtn').textContent = cancelText;
       modalCallback = onConfirm;
       document.getElementById('customModal').classList.remove('hidden');
+      document.getElementById('modalCancelBtn').onclick = closeCustomModal;
       document.getElementById('modalConfirmBtn').onclick = () => {
         const cb = modalCallback;
         closeCustomModal();
@@ -793,8 +1114,8 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tabName;
         btn.className = isActive
-          ? 'nav-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-electric text-white shadow-md shadow-electric/25'
-          : 'nav-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-[#1F2A3C]/60';
+          ? 'nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-2 whitespace-nowrap bg-electric text-white shadow-md shadow-electric/25'
+          : 'nav-btn flex-1 py-2.5 px-2 xl:px-4 rounded-xl text-xs xl:text-sm font-medium transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-400 hover:text-white hover:bg-[#1F2A3C]/60';
       });
 
       // Mobile nav styles
@@ -863,7 +1184,9 @@
     // =========================================================================
     function renderAll() {
       renderDashboard();
+      renderQuickChips();
       renderExpensesTab();
+      renderFixedTab();
       renderIncomesTab();
       renderDebtsTab();
       renderSettingsTab();
@@ -906,8 +1229,8 @@
       document.getElementById('donutMonthBadge').textContent = formatMonthLabel(selectedMonth);
       document.getElementById('donutTotalText').textContent = formatCOP(totalExpensesMonth);
 
-      // Desglose por categoría
-      const catTotals = CATEGORIES.map(cat => {
+      // Desglose por categoría (catálogo dinámico: base + personalizadas)
+      const catTotals = getAllCategories().map(cat => {
         const sum = monthExp.filter(e => e.category === cat.id).reduce((s, e) => s + Number(e.amount), 0);
         const pct = totalExpensesMonth > 0 ? Math.round((sum / totalExpensesMonth) * 100) : 0;
         return { ...cat, sum, pct };
@@ -916,24 +1239,32 @@
       renderDonutSVG(catTotals, totalExpensesMonth);
 
       const breakdownEl = document.getElementById('categoryBreakdownList');
-      breakdownEl.innerHTML = catTotals.map(cat => `
-        <div>
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <div class="flex items-center gap-2 min-w-0">
-              <span>${cat.icon}</span>
-              <span class="font-medium text-slate-200 truncate">${escapeHtml(cat.label)}</span>
-              <span class="hidden sm:inline text-[11px] text-slate-500">· ${cat.hint}</span>
+      const visibleCats = catTotals.filter(c => c.sum > 0).sort((a, b) => b.sum - a.sum);
+      if (visibleCats.length === 0) {
+        breakdownEl.innerHTML = `
+          <div class="text-center py-8 text-xs text-slate-500 border border-dashed border-[#1F2A3C] rounded-xl">
+            Sin gastos en ${formatMonthLabel(selectedMonth)}. Cuando registres uno verás aquí el desglose.
+          </div>`;
+      } else {
+        breakdownEl.innerHTML = visibleCats.map(cat => `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span>${cat.icon}</span>
+                <span class="font-medium text-slate-200 truncate">${escapeHtml(cat.label)}</span>
+                ${cat.hint ? `<span class="hidden sm:inline text-[11px] text-slate-500 truncate">· ${escapeHtml(cat.hint)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-semibold text-white">${formatCOP(cat.sum)}</span>
+                <span class="text-[11px] text-slate-400 w-9 text-right">${cat.pct}%</span>
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="font-semibold text-white">${formatCOP(cat.sum)}</span>
-              <span class="text-[11px] text-slate-400 w-9 text-right">${cat.pct}%</span>
+            <div class="w-full h-2 rounded-full bg-[#0B0F17] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${cat.pct}%; background-color: ${safeCategoryColor(cat.color)};"></div>
             </div>
           </div>
-          <div class="w-full h-2 rounded-full bg-[#0B0F17] overflow-hidden">
-            <div class="h-full rounded-full transition-all duration-500" style="width: ${cat.pct}%; background-color: ${cat.color};"></div>
-          </div>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
       // Últimos movimientos (gastos + ingresos combinados del mes)
       const combined = [
@@ -958,12 +1289,12 @@
           return `
             <div class="flex items-center justify-between gap-3 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0" style="background: ${meta.color}20;">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0" style="background: ${safeCategoryColor(meta.color)}20;">
                   ${meta.icon}
                 </div>
                 <div class="min-w-0">
                   <p class="text-sm font-medium text-white truncate">${escapeHtml(item.note)}</p>
-                  <p class="text-[11px] text-slate-400 truncate">${escapeHtml(item.category)} · ${formatDateShort(item.date)}${item.method ? ' · ' + escapeHtml(item.method) : ''}</p>
+                  <p class="text-[11px] text-slate-400 truncate">${escapeHtml(meta.label)}${item.fixedExpenseId ? ' · <span class="text-electric">Fijo</span>' : ''} · ${formatDateShort(item.date)}${item.method ? ' · ' + escapeHtml(item.method) : ''}</p>
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
@@ -975,11 +1306,12 @@
             </div>`;
         } else {
           const isFantasia = item.type === 'Fantasía Impresa';
+          const incomeMeta = getIncomeMeta(item.type);
           return `
             <div class="flex items-center justify-between gap-3 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 ${isFantasia ? 'bg-electric/15' : 'bg-emerald-500/15'}">
-                  ${isFantasia ? '🖨️' : '💵'}
+                  ${incomeMeta.icon}
                 </div>
                 <div class="min-w-0">
                   <p class="text-sm font-medium text-white truncate">${escapeHtml(item.description)}</p>
@@ -1028,10 +1360,26 @@
     // GASTOS
     // =========================================================================
     function quickFillExpense(category, note) {
-      document.getElementById('expCategory').value = category;
+      document.getElementById('expCategory').value = resolveCategoryId(category);
       document.getElementById('expNote').value = note;
       document.getElementById('expAmount').focus();
       showToast(`Listo: ingresa el monto de "${note}"`, 'info');
+    }
+
+    function quickFillExpenseById(categoryId) {
+      const meta = getCategoryMeta(categoryId);
+      quickFillExpense(meta.id, meta.label);
+    }
+
+    function renderQuickChips() {
+      const container = document.getElementById('quickExpenseChips');
+      if (!container) return;
+      const chips = getAllCategories().map(cat => `
+        <button type="button" onclick="quickFillExpenseById('${cat.id}')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#0B0F17] hover:bg-electric/15 border border-[#1F2A3C] hover:border-electric/40 text-xs text-slate-200 transition">${cat.icon} ${escapeHtml(cat.label)}</button>
+      `).join('');
+      container.innerHTML = chips + `
+        <button type="button" onclick="openCategoryModal('chips')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-electric/10 hover:bg-electric/20 border border-dashed border-electric/40 text-xs font-semibold text-electric transition">+ Nueva categoría</button>
+      `;
     }
 
     function handleExpenseSubmit(e) {
@@ -1050,12 +1398,12 @@
       if (editingExpenseId) {
         const idx = state.expenses.findIndex(x => x.id === editingExpenseId);
         if (idx !== -1) {
-          state.expenses[idx] = { id: editingExpenseId, amount, category, note, date, method };
+          state.expenses[idx] = { ...state.expenses[idx], id: editingExpenseId, amount, category: resolveCategoryId(category), note, date, method };
           showToast('Gasto actualizado');
         }
         cancelExpenseEdit();
       } else {
-        state.expenses.push({ id: generateId(), amount, category, note, date, method });
+        state.expenses.push({ id: generateId(), amount, category: resolveCategoryId(category), note, date, method });
         showToast('Gasto registrado correctamente');
         document.getElementById('expenseForm').reset();
         document.getElementById('expDate').value = getTodayISO();
@@ -1070,7 +1418,7 @@
       if (!item) return;
       editingExpenseId = id;
       document.getElementById('expAmount').value = item.amount;
-      document.getElementById('expCategory').value = item.category;
+      document.getElementById('expCategory').value = resolveCategoryId(item.category);
       document.getElementById('expNote').value = item.note;
       document.getElementById('expDate').value = item.date;
       document.getElementById('expMethod').value = item.method || '';
@@ -1097,10 +1445,29 @@
     }
 
     function renderExpensesTab() {
-      const filterCat = document.getElementById('filterExpenseCategory').value;
+      const allCats = getAllCategories();
+
+      // Sincroniza el selector del formulario con el catálogo dinámico.
+      const expSel = document.getElementById('expCategory');
+      if (expSel) {
+        const prevExpCat = expSel.value;
+        const targetExpCat = allCats.some(c => c.id === prevExpCat) ? prevExpCat : allCats[0].id;
+        expSel.innerHTML = buildCategoryOptions(targetExpCat, false);
+        expSel.value = targetExpCat;
+      }
+
+      // Sincroniza el filtro del historial con el catálogo dinámico.
+      const filterSel = document.getElementById('filterExpenseCategory');
+      const prevFilter = filterSel ? filterSel.value : 'ALL';
+      const validFilter = prevFilter !== 'ALL' && allCats.some(c => c.id === prevFilter) ? prevFilter : 'ALL';
+      if (filterSel) {
+        filterSel.innerHTML = buildCategoryOptions(validFilter, true);
+        filterSel.value = validFilter;
+      }
+
       let list = getMonthExpenses();
-      if (filterCat !== 'ALL') {
-        list = list.filter(e => e.category === filterCat);
+      if (validFilter !== 'ALL') {
+        list = list.filter(e => e.category === validFilter);
       }
       const total = list.reduce((s, e) => s + Number(e.amount), 0);
       document.getElementById('expenseFilteredTotal').textContent = formatCOP(total);
@@ -1116,12 +1483,12 @@
         return `
           <div class="flex items-center justify-between gap-3 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0" style="background: ${meta.color}20;">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0" style="background: ${safeCategoryColor(meta.color)}20;">
                 ${meta.icon}
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-medium text-white truncate">${escapeHtml(item.note)}</p>
-                <p class="text-[11px] text-slate-400 truncate">${escapeHtml(item.category)} · ${formatDateShort(item.date)}${item.method ? ' · ' + escapeHtml(item.method) : ''}</p>
+                <p class="text-[11px] text-slate-400 truncate">${escapeHtml(meta.label)}${item.fixedExpenseId ? ' · <span class="text-electric">Fijo</span>' : ''} · ${formatDateShort(item.date)}${item.method ? ' · ' + escapeHtml(item.method) : ''}</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1135,6 +1502,338 @@
             </div>
           </div>`;
       }).join('');
+    }
+
+    // =========================================================================
+    // GASTOS FIJOS MENSUALES
+    // =========================================================================
+    function syncFixedSelects(resetValues = false) {
+      const catSel = document.getElementById('fixedCategory');
+      const daySel = document.getElementById('fixedDay');
+      if (!catSel || !daySel) return;
+
+      const cats = getAllCategories();
+      const prevCat = resetValues ? cats[0].id : catSel.value;
+      const targetCat = cats.some(c => c.id === prevCat) ? prevCat : cats[0].id;
+      catSel.innerHTML = buildCategoryOptions(targetCat, false);
+      catSel.value = targetCat;
+
+      if (!daySel.options.length) {
+        daySel.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">Día ${i + 1}</option>`).join('');
+      }
+      const prevDay = resetValues ? '1' : (daySel.value || '1');
+      const validDay = /^\d+$/.test(prevDay) && Number(prevDay) >= 1 && Number(prevDay) <= 31 ? prevDay : '1';
+      daySel.value = validDay;
+    }
+
+    function handleFixedSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('fixedName').value.trim();
+      const amount = Math.round(Number(document.getElementById('fixedAmount').value));
+      const category = resolveCategoryId(document.getElementById('fixedCategory').value);
+      const day = Math.min(31, Math.max(1, Math.round(Number(document.getElementById('fixedDay').value) || 1)));
+      const notes = document.getElementById('fixedNotes').value.trim();
+
+      if (!name || !amount || amount <= 0) {
+        showToast('Completa el nombre y un monto válido', 'error');
+        return;
+      }
+
+      if (editingFixedId) {
+        const idx = state.fixedExpenses.findIndex(f => f.id === editingFixedId);
+        if (idx !== -1) {
+          state.fixedExpenses[idx] = { ...state.fixedExpenses[idx], name, amount, category, day, notes };
+          showToast('Gasto fijo actualizado');
+        }
+        cancelFixedEdit();
+      } else {
+        state.fixedExpenses.push({
+          id: generateId(),
+          name,
+          amount,
+          category,
+          day,
+          notes,
+          registeredMonths: [],
+        });
+        showToast('Gasto fijo agregado');
+        document.getElementById('fixedForm').reset();
+        syncFixedSelects(true);
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function editFixedExpense(id) {
+      const item = state.fixedExpenses.find(f => f.id === id);
+      if (!item) return;
+      editingFixedId = id;
+      syncFixedSelects(false);
+      document.getElementById('fixedName').value = item.name;
+      document.getElementById('fixedAmount').value = item.amount;
+      document.getElementById('fixedCategory').value = resolveCategoryId(item.category);
+      document.getElementById('fixedDay').value = String(Math.min(31, Math.max(1, Number(item.day) || 1)));
+      document.getElementById('fixedNotes').value = item.notes || '';
+      document.getElementById('fixedFormTitle').textContent = 'Editar gasto fijo mensual';
+      document.getElementById('fixedSubmitBtn').textContent = 'Actualizar gasto fijo';
+      document.getElementById('cancelFixedEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelFixedEdit() {
+      editingFixedId = null;
+      document.getElementById('fixedForm').reset();
+      syncFixedSelects(true);
+      document.getElementById('fixedFormTitle').textContent = 'Agregar gasto fijo mensual';
+      document.getElementById('fixedSubmitBtn').textContent = 'Guardar gasto fijo';
+      document.getElementById('cancelFixedEditBtn').classList.add('hidden');
+    }
+
+    function deleteFixedExpense(id) {
+      const fixed = state.fixedExpenses.find(f => f.id === id);
+      if (!fixed) return;
+      openCustomModal({
+        title: `¿Eliminar "${fixed.name}"?`,
+        message: 'Se eliminará este gasto fijo de tu lista mensual (por ejemplo, si cancelaste una suscripción o dejaste de pagarlo). Los gastos ya registrados en el historial no se borran.',
+        confirmText: 'Sí, eliminar',
+        cancelText: 'Cancelar',
+        onConfirm: () => {
+          state.fixedExpenses = state.fixedExpenses.filter(f => f.id !== id);
+          if (editingFixedId === id) cancelFixedEdit();
+          saveState();
+          renderAll();
+          showToast('Gasto fijo eliminado', 'info');
+        }
+      });
+    }
+
+    function registerFixedExpense(id) {
+      const fixed = state.fixedExpenses.find(f => f.id === id);
+      if (!fixed) return;
+      if (!Array.isArray(fixed.registeredMonths)) fixed.registeredMonths = [];
+      if (fixed.registeredMonths.includes(selectedMonth)) {
+        showToast('Este gasto fijo ya está registrado en el mes seleccionado', 'info');
+        return;
+      }
+      const amount = Math.round(Number(fixed.amount) || 0);
+      if (amount <= 0) {
+        showToast('El gasto fijo debe tener un monto mayor a cero', 'error');
+        return;
+      }
+      state.expenses.push({
+        id: generateId(),
+        amount,
+        category: resolveCategoryId(fixed.category),
+        note: fixed.name,
+        date: getFixedExpenseDate(selectedMonth, fixed.day),
+        method: '',
+        fixedExpenseId: fixed.id,
+      });
+      fixed.registeredMonths.push(selectedMonth);
+      saveState();
+      renderAll();
+      showToast(`"${fixed.name}" registrado en ${formatMonthLabel(selectedMonth)}`);
+    }
+
+    function renderFixedTab() {
+      const container = document.getElementById('fixedListContainer');
+      if (!container) return;
+      syncFixedSelects(false);
+
+      const fixedList = state.fixedExpenses || [];
+      const totalMonthly = fixedList.reduce((s, f) => s + (Number(f.amount) || 0), 0);
+
+      document.getElementById('fixedTotalMonthly').textContent = formatCOP(totalMonthly);
+      document.getElementById('fixedCountLabel').textContent = `${fixedList.length} ${fixedList.length === 1 ? 'gasto fijo activo' : 'gastos fijos activos'}`;
+      document.getElementById('fixedMonthBadge').textContent = formatMonthLabel(selectedMonth);
+
+      const registered = fixedList.filter(f => Array.isArray(f.registeredMonths) && f.registeredMonths.includes(selectedMonth));
+      const registeredTotal = registered.reduce((s, f) => s + (Number(f.amount) || 0), 0);
+      const registeredPct = totalMonthly > 0 ? Math.round((registeredTotal / totalMonthly) * 100) : 0;
+      document.getElementById('fixedRegisteredLabel').textContent = `Registrado en ${formatMonthLabel(selectedMonth)}`;
+      document.getElementById('fixedRegisteredTotal').textContent = formatCOP(registeredTotal);
+      document.getElementById('fixedRegisteredPct').textContent = `${registeredPct}%`;
+      document.getElementById('fixedRegisteredBar').style.width = `${Math.min(100, registeredPct)}%`;
+
+      const breakdownEl = document.getElementById('fixedCategoryBreakdown');
+      const catTotals = getAllCategories().map(cat => {
+        const sum = fixedList.filter(f => f.category === cat.id).reduce((s, f) => s + (Number(f.amount) || 0), 0);
+        const pct = totalMonthly > 0 ? Math.round((sum / totalMonthly) * 100) : 0;
+        return { ...cat, sum, pct };
+      }).filter(c => c.sum > 0).sort((a, b) => b.sum - a.sum);
+
+      if (catTotals.length === 0) {
+        breakdownEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-500 border border-dashed border-[#1F2A3C] rounded-xl">Aún no tienes gastos fijos. Agrega tus suscripciones o pagos recurrentes para ver el desglose.</div>`;
+      } else {
+        breakdownEl.innerHTML = catTotals.map(cat => `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span>${cat.icon}</span>
+                <span class="font-medium text-slate-200 truncate">${escapeHtml(cat.label)}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-semibold text-white">${formatCOP(cat.sum)}</span>
+                <span class="text-[11px] text-slate-400 w-9 text-right">${cat.pct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#0B0F17] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${cat.pct}%; background-color: ${safeCategoryColor(cat.color)};"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('fixedListCountBadge').textContent = `${fixedList.length} ${fixedList.length === 1 ? 'registro' : 'registros'}`;
+      const sorted = [...fixedList].sort((a, b) => (Number(a.day) || 0) - (Number(b.day) || 0) || String(a.name).localeCompare(String(b.name)));
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500 border border-dashed border-[#1F2A3C] rounded-xl">No hay gastos fijos registrados. Crea el primero con el formulario de arriba.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map(f => {
+        const meta = getCategoryMeta(f.category);
+        const isRegistered = Array.isArray(f.registeredMonths) && f.registeredMonths.includes(selectedMonth);
+        return `
+          <div class="flex flex-col gap-3 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0" style="background: ${safeCategoryColor(meta.color)}20;">
+                  ${meta.icon}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-sm font-semibold text-white truncate">${escapeHtml(f.name)}</p>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-electric/10 text-electric border border-electric/25">Día ${f.day}</span>
+                    ${isRegistered ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Registrado este mes</span>` : ''}
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(meta.label)}${f.notes ? ' · ' + escapeHtml(f.notes) : ''}</p>
+                </div>
+              </div>
+              <span class="text-sm font-bold text-rose-400 shrink-0">${formatCOP(f.amount)}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#1F2A3C]">
+              <button type="button" onclick="registerFixedExpense('${f.id}')" ${isRegistered ? 'disabled' : ''} class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${isRegistered ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400 cursor-default' : 'bg-electric/15 hover:bg-electric/25 border-electric/30 text-electric active:scale-95'}">
+                ${isRegistered ? '✓ Registrado este mes' : 'Registrar en este mes'}
+              </button>
+              <button type="button" onclick="editFixedExpense('${f.id}')" class="px-3 py-1.5 rounded-lg bg-[#131A26] hover:bg-[#1F2A3C] border border-[#1F2A3C] text-slate-300 text-xs font-semibold transition">
+                Editar
+              </button>
+              <button type="button" onclick="deleteFixedExpense('${f.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-400 text-xs font-semibold transition">
+                Eliminar
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // CATEGORÍAS PERSONALIZADAS
+    // =========================================================================
+    function updateCategoryPreview() {
+      const nameEl = document.getElementById('newCategoryName');
+      const emojiEl = document.getElementById('newCategoryEmoji');
+      const colorEl = document.getElementById('newCategoryColor');
+      if (!nameEl || !emojiEl || !colorEl) return;
+      const name = nameEl.value.trim();
+      const emoji = emojiEl.value.trim() || '🏷️';
+      const color = safeCategoryColor(colorEl.value);
+      document.getElementById('newCategoryPreviewName').textContent = name || 'Vista previa';
+      const iconEl = document.getElementById('newCategoryPreviewIcon');
+      iconEl.textContent = emoji;
+      iconEl.style.background = color + '22';
+      document.getElementById('newCategoryColorValue').textContent = color.toUpperCase();
+    }
+
+    function openCategoryModal(source = 'expense') {
+      categoryModalSource = source || 'expense';
+      document.getElementById('newCategoryName').value = '';
+      document.getElementById('newCategoryEmoji').value = '🏷️';
+      document.getElementById('newCategoryColor').value = '#3B82F6';
+      updateCategoryPreview();
+      document.getElementById('categoryModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newCategoryName').focus(), 30);
+    }
+
+    function closeCategoryModal() {
+      document.getElementById('categoryModal').classList.add('hidden');
+    }
+
+    function handleCategorySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('newCategoryName').value.trim();
+      const emoji = document.getElementById('newCategoryEmoji').value.trim();
+      const color = safeCategoryColor(document.getElementById('newCategoryColor').value);
+
+      if (!name) {
+        showToast('Escribe un nombre para la categoría', 'error');
+        return;
+      }
+      if (!emoji) {
+        showToast('Elige un emoji para la categoría', 'error');
+        return;
+      }
+      const duplicate = getAllCategories().some(c => c.label.toLowerCase() === name.toLowerCase());
+      if (duplicate) {
+        showToast('Ya existe una categoría con ese nombre', 'error');
+        return;
+      }
+
+      if (!Array.isArray(state.customCategories)) state.customCategories = [];
+      const newCat = {
+        id: 'cat_' + generateId(),
+        label: name.slice(0, 30),
+        icon: emoji.slice(0, 8),
+        color,
+        hint: 'Personalizada',
+        custom: true,
+      };
+      state.customCategories.push(newCat);
+      saveState();
+      renderAll();
+      closeCategoryModal();
+
+      if (categoryModalSource === 'expense' || categoryModalSource === 'chips') {
+        const sel = document.getElementById('expCategory');
+        if (sel) sel.value = newCat.id;
+        if (categoryModalSource === 'chips') {
+          document.getElementById('expNote').value = newCat.label;
+        }
+      } else if (categoryModalSource === 'fixed') {
+        const sel = document.getElementById('fixedCategory');
+        if (sel) sel.value = newCat.id;
+      }
+      showToast(`Categoría "${newCat.label}" creada`);
+    }
+
+    function deleteCustomCategory(id) {
+      const cat = (state.customCategories || []).find(c => c.id === id);
+      if (!cat) return;
+      const expCount = state.expenses.filter(e => e.category === id).length;
+      const fixedCount = state.fixedExpenses.filter(f => f.category === id).length;
+      const fallbackMeta = getCategoryMeta(FALLBACK_CATEGORY_ID);
+      const parts = [];
+      if (expCount > 0) parts.push(`${expCount} gasto${expCount === 1 ? '' : 's'}`);
+      if (fixedCount > 0) parts.push(`${fixedCount} gasto${fixedCount === 1 ? '' : 's'} fijo${fixedCount === 1 ? '' : 's'}`);
+      const reassignText = parts.length > 0
+        ? ` Se reasignará${parts.length > 1 || expCount + fixedCount > 1 ? 'n' : ''} ${parts.join(' y ')} a "${fallbackMeta.label}".`
+        : '';
+
+      openCustomModal({
+        title: `¿Eliminar "${cat.label}"?`,
+        message: `Esta categoría personalizada se eliminará de tu catálogo.${reassignText}`,
+        confirmText: 'Sí, eliminar',
+        cancelText: 'Cancelar',
+        onConfirm: () => {
+          state.expenses.forEach(e => { if (e.category === id) e.category = FALLBACK_CATEGORY_ID; });
+          state.fixedExpenses.forEach(f => { if (f.category === id) f.category = FALLBACK_CATEGORY_ID; });
+          state.customCategories = state.customCategories.filter(c => c.id !== id);
+          saveState();
+          renderAll();
+          showToast('Categoría eliminada');
+        }
+      });
     }
 
     // =========================================================================
@@ -1193,11 +1892,12 @@
 
       container.innerHTML = monthInc.map(item => {
         const isFantasia = item.type === 'Fantasía Impresa';
+        const incomeMeta = getIncomeMeta(item.type);
         return `
           <div class="flex items-center justify-between gap-3 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 ${isFantasia ? 'bg-electric/15' : 'bg-emerald-500/15'}">
-                ${isFantasia ? '🖨️' : '💵'}
+                ${incomeMeta.icon}
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-medium text-white truncate">${escapeHtml(item.description)}</p>
@@ -1259,7 +1959,7 @@
           const isFantasia = /fantas|impres/i.test(debt.concept);
           state.incomes.push({
             id: generateId(),
-            type: isFantasia ? 'Fantasía Impresa' : 'Otro ingreso',
+            type: isFantasia ? 'Fantasía Impresa' : 'Otros',
             amount: debt.amount,
             description: `Pago de ${debt.person}: ${debt.concept}`,
             date: getTodayISO(),
@@ -1408,6 +2108,32 @@
           </div>
         </div>
       `).join('');
+
+      // Catálogo dinámico de categorías en Ajustes
+      const categoriesEl = document.getElementById('categoriesSettingsList');
+      if (categoriesEl) {
+        categoriesEl.innerHTML = getAllCategories().map(cat => {
+          const expCount = state.expenses.filter(e => e.category === cat.id).length;
+          const fixedCount = (state.fixedExpenses || []).filter(f => f.category === cat.id).length;
+          const countParts = [];
+          if (expCount > 0) countParts.push(`${expCount} gasto${expCount === 1 ? '' : 's'}`);
+          if (fixedCount > 0) countParts.push(`${fixedCount} fijo${fixedCount === 1 ? '' : 's'}`);
+          return `
+            <div class="flex items-center justify-between gap-2 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl px-3 py-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0" style="background: ${safeCategoryColor(cat.color)}22;">${cat.icon}</span>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-white truncate">${escapeHtml(cat.label)}</p>
+                  <p class="text-[10px] text-slate-500 truncate">${cat.custom ? 'Personalizada' : 'Predeterminada'}${countParts.length ? ' · ' + countParts.join(' · ') : ''}</p>
+                </div>
+              </div>
+              ${cat.custom ? `
+                <button onclick="deleteCustomCategory('${cat.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0" title="Eliminar categoría">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>` : ''}
+            </div>`;
+        }).join('');
+      }
     }
 
     // =========================================================================
@@ -1439,13 +2165,18 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed || typeof parsed !== 'object') throw new Error('Formato inválido');
+          const importedCustomCategories = normalizeCustomCategories(parsed.customCategories);
           state = {
             baseBalance: Number(parsed.baseBalance) || 0,
-            savings: Array.isArray(parsed.savings) ? parsed.savings : [],
-            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
-            incomes: Array.isArray(parsed.incomes) ? parsed.incomes : [],
+            savings: Array.isArray(parsed.savings) && parsed.savings.length > 0 ? parsed.savings : createDefaultState().savings,
+            expenses: normalizeExpenses(parsed.expenses, importedCustomCategories),
+            incomes: normalizeIncomes(parsed.incomes),
             debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+            customCategories: importedCustomCategories,
+            fixedExpenses: normalizeFixedExpenses(parsed.fixedExpenses, importedCustomCategories),
           };
+          cancelExpenseEdit();
+          cancelFixedEdit();
           saveState();
           renderAll();
           showToast('Datos importados correctamente');
@@ -1460,7 +2191,7 @@
     function exportCSV() {
       const headers = ['Tipo', 'Fecha', 'Categoría/Origen', 'Descripción/Nota', 'Monto (COP)', 'Método/Estado'];
       const rows = [
-        ...state.expenses.map(e => ['Gasto', e.date, e.category, e.note, -e.amount, e.method || '']),
+        ...state.expenses.map(e => ['Gasto', e.date, getCategoryMeta(e.category).label, e.note, -e.amount, e.method || '']),
         ...state.incomes.map(i => ['Ingreso', i.date, i.type, i.description, i.amount, i.status || 'Recibido']),
         ...state.debts.map(d => ['Por cobrar', d.date, d.person, d.concept, d.amount, d.status]),
       ];
@@ -1484,20 +2215,27 @@
           { id: generateId(), name: 'Bancolombia', amount: 450000 },
         ],
         expenses: [
-          { id: generateId(), amount: 85000, category: 'Auto', note: 'Gasolina tanqueada', date: `${ym}-03`, method: 'Nu' },
-          { id: generateId(), amount: 180000, category: 'Auto', note: 'Taller / cambio de aceite', date: `${ym}-10`, method: 'Bancolombia' },
-          { id: generateId(), amount: 49900, category: 'Suscripciones', note: 'Game Pass + Crunchyroll', date: `${ym}-05`, method: 'Nu' },
-          { id: generateId(), amount: 240000, category: 'Comida y Mercado', note: 'Mercado quincenal', date: `${ym}-08`, method: 'Nequi' },
-          { id: generateId(), amount: 14500, category: 'Calle / Antojos', note: 'Papas y refresco', date: `${ym}-12`, method: 'Efectivo' },
+          { id: generateId(), amount: 85000, category: 'Gasolina', note: 'Gasolina tanqueada', date: `${ym}-03`, method: 'Nu' },
+          { id: generateId(), amount: 180000, category: 'Taller / Mecánico', note: 'Taller / cambio de aceite', date: `${ym}-10`, method: 'Bancolombia' },
+          { id: generateId(), amount: 49900, category: 'Suscripciones / Plataformas', note: 'Game Pass + Crunchyroll', date: `${ym}-05`, method: 'Nu' },
+          { id: generateId(), amount: 240000, category: 'Mercado / Comida', note: 'Mercado quincenal', date: `${ym}-08`, method: 'Nequi' },
+          { id: generateId(), amount: 14500, category: 'Antojos / Calle', note: 'Papas y refresco', date: `${ym}-12`, method: 'Efectivo' },
         ],
         incomes: [
           { id: generateId(), type: 'Fantasía Impresa', amount: 320000, description: 'Pedido camisetas personalizadas', date: `${ym}-06`, status: 'Recibido' },
           { id: generateId(), type: 'Fantasía Impresa', amount: 145000, description: 'Estampados gorras (Cliente Laura)', date: `${ym}-11`, status: 'Recibido' },
-          { id: generateId(), type: 'Otro ingreso', amount: 1200000, description: 'Pago quincena / extra', date: `${ym}-01`, status: 'Recibido' },
+          { id: generateId(), type: 'Sueldo', amount: 1200000, description: 'Pago quincena / salario', date: `${ym}-01`, status: 'Recibido' },
+          { id: generateId(), type: 'Ventas', amount: 95000, description: 'Venta de camiseta extra', date: `${ym}-14`, status: 'Recibido' },
         ],
         debts: [
           { id: generateId(), person: 'Carlos Pérez', concept: 'Pedido Fantasía Impresa (buzo)', amount: 95000, date: `${ym}-09`, status: 'Pendiente' },
           { id: generateId(), person: 'Andrés', concept: 'Préstamo rápido', amount: 40000, date: `${ym}-04`, status: 'Pendiente' },
+        ],
+        customCategories: [],
+        fixedExpenses: [
+          { id: generateId(), name: 'Arriendo', amount: 850000, category: 'Arriendo / Administración', day: 1, notes: 'Incluye administración', registeredMonths: [] },
+          { id: generateId(), name: 'Internet hogar', amount: 89900, category: 'Celular / Internet', day: 5, notes: 'Plan fibra 200 Mbps', registeredMonths: [] },
+          { id: generateId(), name: 'Spotify + Netflix', amount: 49900, category: 'Suscripciones / Plataformas', day: 15, notes: 'Plan familiar', registeredMonths: [] },
         ],
       };
       saveState();
@@ -1508,7 +2246,7 @@
     function confirmClearAllData() {
       openCustomModal({
         title: '¿Borrar todos los datos?',
-        message: 'Se eliminarán todos tus gastos, ingresos, deudas y bolsillos guardados en este navegador. Te recomendamos exportar un respaldo JSON antes.',
+        message: 'Se eliminarán todos tus gastos, ingresos, deudas, gastos fijos, categorías personalizadas y bolsillos guardados en este navegador. Te recomendamos exportar un respaldo JSON antes.',
         confirmText: 'Sí, borrar todo',
         cancelText: 'Cancelar',
         onConfirm: () => {

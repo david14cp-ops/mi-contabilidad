@@ -2,7 +2,7 @@
 // Todas las rutas son relativas (./) para funcionar en GitHub Pages
 // bajo una subruta como /mi-contabilidad/.
 
-const CACHE_NAME = 'mi-contabilidad-v1';
+const CACHE_NAME = 'mi-contabilidad-v2';
 
 // Recursos locales indispensables para cargar la app sin conexión.
 const CORE_ASSETS = [
