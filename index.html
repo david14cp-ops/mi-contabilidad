@@ -40,7 +40,7 @@
       }
     };
   </script>
-  <!-- Supabase JS (CDN oficial jsDelivr). La URL y la clave se configuran en Ajustes y solo se guardan en localStorage. -->
+  <!-- Supabase JS (CDN oficial jsDelivr). La URL y la clave pública están preconfiguradas en el código. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
   <!-- Google Fonts: Inter -->
@@ -102,7 +102,7 @@
       <div class="flex items-center gap-2">
         <button id="syncStatusPill" type="button" onclick="scrollToSyncCard()" title="Sincronización manual" aria-label="Estado de sincronización" class="shrink-0 flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-2xl border text-[11px] sm:text-xs font-semibold transition active:scale-95 text-electric border-electric/40 bg-electric/10">
           <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-electric"></span>
-          <span id="syncStatusPillText" class="hidden sm:inline">Manual</span>
+          <span id="syncStatusPillText" class="hidden sm:inline">Listo para sincronizar</span>
         </button>
         <div class="flex flex-1 sm:flex-none items-center justify-between sm:justify-end gap-2 bg-[#131A26] border border-[#1F2A3C] rounded-2xl p-1.5">
           <button onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-[#1F2A3C] text-slate-300 hover:text-white transition active:scale-95" title="Mes anterior">
@@ -740,16 +740,16 @@
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
           <div>
             <h3 class="text-base font-bold text-white">Sincronización manual con Supabase</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Sube o descarga tus datos cuando tú lo decidas usando tu URL, clave y Sync ID. No se sincroniza automáticamente. La configuración solo se guarda en este navegador y nunca se incluye en la exportación JSON.</p>
+            <p class="text-xs text-slate-400 mt-0.5">Sube o descarga tus datos cuando tú lo decidas usando tu clave personal (Sync ID). No se sincroniza automáticamente.</p>
           </div>
           <span id="syncCardBadge" class="shrink-0 self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-electric/15 text-electric border-electric/30">
             <span id="syncCardStatusDot" class="w-1.5 h-1.5 rounded-full bg-electric"></span>
-            <span id="syncCardStatusText">Manual</span>
+            <span id="syncCardStatusText">Listo para sincronizar</span>
           </span>
         </div>
 
         <div class="bg-[#0B0F17] border border-[#1F2A3C] rounded-xl p-3.5">
-          <p id="syncCardStatusDetail" class="text-[11px] text-electric leading-relaxed">Sincronización manual: usa los botones para subir o descargar tus datos.</p>
+          <p id="syncCardStatusDetail" class="text-[11px] text-electric leading-relaxed">Sincronización manual: pulsa un botón y escribe tu clave personal (Sync ID) para continuar.</p>
           <p id="syncLastSyncLabel" class="text-[10px] text-slate-500 mt-1.5"></p>
         </div>
 
@@ -758,50 +758,6 @@
           <button type="button" onclick="uploadLocalToCloud()" class="px-4 py-2.5 rounded-xl bg-[#0B0F17] hover:bg-[#1A2332] border border-[#1F2A3C] text-slate-200 text-xs font-semibold transition active:scale-95">Subir datos locales a la nube</button>
           <button type="button" onclick="confirmDownloadFromCloud()" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-semibold transition active:scale-95">Descargar de la nube</button>
         </div>
-
-        <details id="supabaseAdvancedDetails" class="mt-4 bg-[#0B0F17] border border-[#1F2A3C] rounded-xl">
-          <summary class="cursor-pointer px-3.5 py-3 text-xs font-semibold text-slate-400 hover:text-white transition select-none">Configuración de Supabase</summary>
-          <div class="px-3.5 pb-3.5">
-            <form id="supabaseForm" onsubmit="handleSupabaseConnect(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">Supabase URL</label>
-                <input id="supabaseUrl" type="url" placeholder="https://tuproyecto.supabase.co" autocomplete="off" spellcheck="false" class="w-full bg-[#131A26] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">Publishable / Anon Key</label>
-                <input id="supabaseAnonKey" type="password" placeholder="Tu publishable / anon key" autocomplete="new-password" spellcheck="false" class="w-full bg-[#131A26] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">Código de sincronización (Sync ID)</label>
-                <input id="supabaseSyncId" type="text" placeholder="contabilidad" autocomplete="off" spellcheck="false" class="w-full bg-[#131A26] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
-              </div>
-              <div class="sm:col-span-3 flex flex-wrap gap-2.5">
-                <button id="supabaseConnectBtn" type="submit" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electricHover text-white text-xs font-semibold transition shadow-lg shadow-electric/20 active:scale-95">Guardar configuración</button>
-                <button type="button" onclick="clearSupabaseConfig()" class="px-4 py-2.5 rounded-xl bg-[#131A26] hover:bg-[#1F2A3C] border border-[#1F2A3C] text-slate-300 text-xs font-semibold transition active:scale-95">Limpiar configuración</button>
-              </div>
-            </form>
-            <p class="text-[10px] text-slate-500 mt-3 leading-relaxed">
-              Tabla requerida: <code class="text-slate-400">mi_contabilidad_state</code> con columnas <code class="text-slate-400">id</code> (text, PK), <code class="text-slate-400">data</code> (jsonb) y <code class="text-slate-400">updated_at</code> (timestamptz). El Sync ID por defecto es <code class="text-slate-400">contabilidad</code>; puedes cambiarlo aquí si lo necesitas.
-            </p>
-            <details class="mt-2 text-[10px] text-slate-500">
-              <summary class="cursor-pointer text-slate-400 hover:text-white transition select-none">Ver SQL sugerido para crear la tabla y sus permisos en Supabase</summary>
-              <pre class="mt-2 bg-[#131A26] border border-[#1F2A3C] rounded-xl p-3 overflow-x-auto text-[10px] text-slate-300 leading-relaxed">create table if not exists public.mi_contabilidad_state (
-  id text primary key,
-  data jsonb not null default '{}'::jsonb,
-  updated_at timestamptz not null default now()
-);
-
-alter table public.mi_contabilidad_state enable row level security;
-
-create policy "mi_contabilidad_select" on public.mi_contabilidad_state
-  for select to anon, authenticated using (true);
-create policy "mi_contabilidad_insert" on public.mi_contabilidad_state
-  for insert to anon, authenticated with check (true);
-create policy "mi_contabilidad_update" on public.mi_contabilidad_state
-  for update to anon, authenticated using (true) with check (true);</pre>
-            </details>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -839,6 +795,20 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
         <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-electric hover:bg-electricHover text-xs font-semibold text-white transition">Confirmar</button>
       </div>
     </div>
+  </div>
+
+  <!-- Modal para pedir la clave personal (Sync ID) antes de sincronizar -->
+  <div id="syncIdModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <form id="syncIdForm" onsubmit="submitSyncIdModal(event)" class="bg-[#131A26] border border-[#1F2A3C] rounded-2xl max-w-sm w-full p-5 shadow-2xl fade-in">
+      <h3 class="text-base font-bold text-white mb-2">Clave personal (Sync ID)</h3>
+      <p id="syncIdModalMessage" class="text-xs text-slate-300 leading-relaxed mb-4">Escribe tu clave personal para sincronizar tus datos.</p>
+      <label class="block text-xs text-slate-400 mb-1" for="syncIdInput">Sync ID</label>
+      <input id="syncIdInput" type="password" placeholder="Tu clave personal" autocomplete="new-password" spellcheck="false" class="w-full bg-[#0B0F17] border border-[#1F2A3C] focus:border-electric rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition mb-5" />
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeSyncIdModal()" class="px-4 py-2 rounded-xl bg-[#0B0F17] border border-[#1F2A3C] text-xs font-semibold text-slate-300 hover:text-white transition">Cancelar</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-electric hover:bg-electricHover text-xs font-semibold text-white transition">Continuar</button>
+      </div>
+    </form>
   </div>
 
   <!-- Modal para crear una categoría personalizada -->
@@ -963,9 +933,10 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     // =========================================================================
     const STORAGE_KEY = 'mi_contabilidad_cop_v1';
 
-    // La configuración de Supabase vive en una clave aparte de localStorage para
-    // que nunca se incluya en la exportación JSON normal de los datos.
-    const SUPABASE_CONFIG_KEY = 'mi_contabilidad_supabase_v1';
+    // Conexión base de Supabase preconfigurada en el código. La clave personal
+    // (Sync ID) se pide al sincronizar y se usa como id en la tabla.
+    const SUPABASE_URL = 'https://jxjsylggiczduggrvlip.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_tE_yT7BOcYA4avK9MJTlcg_whUMvaDz';
     const SYNC_META_KEY = 'mi_contabilidad_sync_meta_v1';
     const SUPABASE_TABLE = 'mi_contabilidad_state';
 
@@ -1529,7 +1500,7 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
         syncMeta.hasUnsyncedChanges = true;
         saveSyncMeta();
         updateSyncLastLabel();
-        if (syncUiReady && isSupabaseConfigured()) {
+        if (syncUiReady) {
           setSyncStatus('manual', 'Hay cambios locales pendientes. Usa "Sincronizar ahora" o "Subir datos locales" cuando quieras.');
         }
       }
@@ -3469,35 +3440,10 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     // =========================================================================
     // SINCRONIZACIÓN MANUAL ENTRE DISPOSITIVOS (SUPABASE)
     // =========================================================================
-    // La configuración (URL, publishable key y Sync ID) se guarda solo en
-    // localStorage bajo SUPABASE_CONFIG_KEY, nunca dentro de `state`. La app no
-    // se conecta a la nube al iniciar, al guardar ni al recuperar conexión:
-    // todas las operaciones de red se inician únicamente con los botones.
-    function getEmptySupabaseConfig() {
-      return { url: '', anonKey: '', syncId: 'contabilidad' };
-    }
-
-    function loadSupabaseConfig() {
-      const empty = getEmptySupabaseConfig();
-      try {
-        const raw = localStorage.getItem(SUPABASE_CONFIG_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (!parsed || typeof parsed !== 'object') return empty;
-        return {
-          url: typeof parsed.url === 'string' ? parsed.url.trim() : '',
-          anonKey: typeof parsed.anonKey === 'string' ? parsed.anonKey.trim() : '',
-          syncId: (typeof parsed.syncId === 'string' && parsed.syncId.trim()) || 'contabilidad',
-        };
-      } catch (e) {
-        return empty;
-      }
-    }
-
-    function isSupabaseConfigured(cfg) {
-      const c = cfg || loadSupabaseConfig();
-      return Boolean(c && c.url && c.anonKey && c.syncId);
-    }
-
+    // La URL y la clave pública están fijas en el código. La app no se conecta a
+    // la nube al iniciar, al guardar ni al recuperar conexión: todas las
+    // operaciones de red se inician únicamente con los botones y piden la clave
+    // personal (Sync ID) en ese momento.
     function loadSyncMeta() {
       const empty = {
         syncId: '',
@@ -3542,20 +3488,12 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     }
 
     const SYNC_STATUS_META = {
-      unconfigured: {
-        label: 'Sin configurar',
-        dot: 'bg-slate-500',
-        pill: 'text-slate-400 border-[#1F2A3C] bg-[#131A26] hover:bg-[#1F2A3C]/60',
-        badge: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
-        detail: 'Configura tu proyecto de Supabase en Ajustes para sincronizar manualmente entre dispositivos.',
-        detailClass: 'text-slate-400',
-      },
       manual: {
-        label: 'Manual',
+        label: 'Listo para sincronizar',
         dot: 'bg-electric',
         pill: 'text-electric border-electric/40 bg-electric/10',
         badge: 'bg-electric/15 text-electric border-electric/30',
-        detail: 'Sincronización manual: usa los botones para subir o descargar tus datos.',
+        detail: 'Sincronización manual: pulsa un botón y escribe tu clave personal (Sync ID) para continuar.',
         detailClass: 'text-electric',
       },
       syncing: {
@@ -3595,10 +3533,6 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     function updateSyncLastLabel() {
       const el = document.getElementById('syncLastSyncLabel');
       if (!el) return;
-      if (!isSupabaseConfigured()) {
-        el.textContent = '';
-        return;
-      }
       const parts = [];
       if (syncMeta.lastSyncedAt) {
         const label = formatSyncTimestamp(syncMeta.lastSyncedAt);
@@ -3609,7 +3543,7 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     }
 
     function setSyncStatus(status, detail) {
-      const key = SYNC_STATUS_META[status] ? status : 'unconfigured';
+      const key = SYNC_STATUS_META[status] ? status : 'manual';
       const meta = SYNC_STATUS_META[key];
       const detailText = detail || meta.detail;
 
@@ -3673,13 +3607,11 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     }
 
     function getSupabaseClient() {
-      const cfg = loadSupabaseConfig();
-      if (!cfg.url || !cfg.anonKey) return null;
       const lib = window.supabase;
       if (!lib || typeof lib.createClient !== 'function') return null;
-      const signature = `${cfg.url}|${cfg.anonKey}`;
+      const signature = `${SUPABASE_URL}|${SUPABASE_KEY}`;
       if (!supabaseClient || supabaseClientSignature !== signature) {
-        supabaseClient = lib.createClient(cfg.url, cfg.anonKey, {
+        supabaseClient = lib.createClient(SUPABASE_URL, SUPABASE_KEY, {
           auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
         });
         supabaseClientSignature = signature;
@@ -3687,23 +3619,23 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       return supabaseClient;
     }
 
-    async function queryRemoteRow(cfg, client) {
+    async function queryRemoteRow(syncId, client) {
       const { data, error } = await client
         .from(SUPABASE_TABLE)
         .select('id, data, updated_at')
-        .eq('id', cfg.syncId)
+        .eq('id', syncId)
         .maybeSingle();
       if (error) throw error;
       return data || null;
     }
 
-    async function pushSnapshot(cfg, client) {
+    async function pushSnapshot(syncId, client) {
       const sentAt = new Date().toISOString();
       const { error } = await client
         .from(SUPABASE_TABLE)
-        .upsert({ id: cfg.syncId, data: state, updated_at: sentAt }, { onConflict: 'id' });
+        .upsert({ id: syncId, data: state, updated_at: sentAt }, { onConflict: 'id' });
       if (error) throw error;
-      syncMeta.syncId = cfg.syncId;
+      syncMeta.syncId = syncId;
       syncMeta.lastRemoteUpdatedAt = sentAt;
       syncMeta.lastSyncedAt = sentAt;
       syncMeta.hasUnsyncedChanges = false;
@@ -3711,11 +3643,10 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       return sentAt;
     }
 
-    function applyRemoteState(row) {
+    function applyRemoteState(row, syncId) {
       if (!row || !row.data || typeof row.data !== 'object' || Array.isArray(row.data)) {
         throw new Error('El registro remoto no contiene un estado válido');
       }
-      const cfg = loadSupabaseConfig();
       state = buildStateFromRaw(row.data);
       cancelExpenseEdit();
       cancelFixedEdit();
@@ -3724,7 +3655,7 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       closeFixedIncomePaymentModal();
       closeDebtPaymentModal();
       const remoteIso = row.updated_at || new Date().toISOString();
-      syncMeta.syncId = cfg.syncId;
+      syncMeta.syncId = syncId;
       syncMeta.lastRemoteUpdatedAt = remoteIso;
       syncMeta.lastLocalChangeAt = remoteIso;
       syncMeta.lastSyncedAt = new Date().toISOString();
@@ -3746,12 +3677,8 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     }
 
     async function doSyncNow(opts = {}) {
-      const cfg = loadSupabaseConfig();
-      if (!isSupabaseConfigured(cfg)) {
-        setSyncStatus('unconfigured');
-        if (opts.manual) showToast('Configura primero tu proyecto de Supabase', 'info');
-        return false;
-      }
+      const syncId = opts.syncId;
+      if (!syncId) return false;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         setSyncStatus('offline');
         if (opts.manual) showToast('Sin conexión: se usarán los datos locales', 'info');
@@ -3764,10 +3691,10 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       }
       setSyncStatus('syncing', 'Consultando la nube...');
       try {
-        const row = await queryRemoteRow(cfg, client);
+        const row = await queryRemoteRow(syncId, client);
         if (!row) {
           // La fila aún no existe: se conservan los datos locales y se crea en la nube.
-          await pushSnapshot(cfg, client);
+          await pushSnapshot(syncId, client);
           setSyncedStatus('La fila no existía en la nube: se creó con tus datos locales.');
           if (opts.manual) showToast('Datos locales subidos a la nube');
           return true;
@@ -3785,19 +3712,19 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
         else if (remoteChanged && localChanged) action = remoteMs > localMs + 500 ? 'pull' : 'push';
 
         if (action === 'pull') {
-          applyRemoteState(row);
+          applyRemoteState(row, syncId);
           setSyncedStatus('Datos actualizados desde la nube.');
           if (opts.manual) showToast('Datos actualizados desde la nube', 'info');
           return true;
         }
         if (action === 'push') {
-          await pushSnapshot(cfg, client);
+          await pushSnapshot(syncId, client);
           setSyncedStatus('Datos locales subidos a la nube.');
           if (opts.manual) showToast('Datos locales subidos a la nube');
           return true;
         }
 
-        syncMeta.syncId = cfg.syncId;
+        syncMeta.syncId = syncId;
         syncMeta.lastRemoteUpdatedAt = row.updated_at || syncMeta.lastRemoteUpdatedAt;
         syncMeta.lastSyncedAt = new Date().toISOString();
         syncMeta.hasUnsyncedChanges = false;
@@ -3812,12 +3739,8 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     }
 
     async function doPush(opts = {}) {
-      const cfg = loadSupabaseConfig();
-      if (!isSupabaseConfigured(cfg)) {
-        setSyncStatus('unconfigured');
-        if (opts.manual) showToast('Configura primero tu proyecto de Supabase', 'info');
-        return false;
-      }
+      const syncId = opts.syncId;
+      if (!syncId) return false;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         setSyncStatus('offline');
         if (opts.manual) showToast('Sin conexión: los datos quedan guardados localmente', 'info');
@@ -3830,7 +3753,7 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       }
       setSyncStatus('syncing', 'Subiendo datos locales a la nube...');
       try {
-        await pushSnapshot(cfg, client);
+        await pushSnapshot(syncId, client);
         setSyncedStatus('Datos locales subidos a la nube.');
         if (opts.manual) showToast('Datos locales subidos a la nube');
         return true;
@@ -3841,12 +3764,8 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     }
 
     async function doPull(opts = {}) {
-      const cfg = loadSupabaseConfig();
-      if (!isSupabaseConfigured(cfg)) {
-        setSyncStatus('unconfigured');
-        if (opts.manual) showToast('Configura primero tu proyecto de Supabase', 'info');
-        return false;
-      }
+      const syncId = opts.syncId;
+      if (!syncId) return false;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         setSyncStatus('offline');
         if (opts.manual) showToast('Sin conexión: no se pudo descargar de la nube', 'error');
@@ -3859,13 +3778,13 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       }
       setSyncStatus('syncing', 'Descargando datos de la nube...');
       try {
-        const row = await queryRemoteRow(cfg, client);
+        const row = await queryRemoteRow(syncId, client);
         if (!row) {
-          setSyncStatus('manual', `Aún no hay datos en la nube para el Sync ID "${cfg.syncId}". Se conservan tus datos locales.`);
+          setSyncStatus('manual', `Aún no hay datos en la nube para el Sync ID "${syncId}". Se conservan tus datos locales.`);
           if (opts.manual) showToast('No hay datos en la nube para ese Sync ID', 'info');
           return false;
         }
-        applyRemoteState(row);
+        applyRemoteState(row, syncId);
         setSyncedStatus('Datos descargados de la nube.');
         if (opts.manual) showToast('Datos descargados de la nube');
         return true;
@@ -3875,138 +3794,75 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       }
     }
 
-    function syncNow() {
-      const cfg = loadSupabaseConfig();
-      if (!isSupabaseConfigured(cfg)) {
-        showToast('Configura primero tu proyecto de Supabase', 'info');
-        setSyncStatus('unconfigured');
-        return Promise.resolve(false);
+    let pendingSyncAction = null;
+
+    function askSyncId(action) {
+      pendingSyncAction = action;
+      const modal = document.getElementById('syncIdModal');
+      const input = document.getElementById('syncIdInput');
+      const message = document.getElementById('syncIdModalMessage');
+      const messages = {
+        sync: 'Escribe tu clave personal (Sync ID) para sincronizar tus datos.',
+        upload: 'Escribe tu clave personal (Sync ID) para subir tus datos locales a la nube.',
+        download: 'Escribe tu clave personal (Sync ID) para descargar tus datos de la nube.',
+      };
+      if (message) message.textContent = messages[action] || messages.sync;
+      if (input) input.value = '';
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => {
+        if (input) input.focus();
+      }, 50);
+    }
+
+    function closeSyncIdModal() {
+      const modal = document.getElementById('syncIdModal');
+      if (modal) modal.classList.add('hidden');
+      pendingSyncAction = null;
+    }
+
+    function submitSyncIdModal(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('syncIdInput');
+      const syncId = (input ? input.value : '').trim();
+      if (!syncId) {
+        showToast('Escribe tu clave personal (Sync ID)', 'error');
+        return;
       }
-      return enqueueSync(() => doSyncNow({ manual: true }));
+      if (/\s/.test(syncId) || syncId.length < 3 || syncId.length > 120) {
+        showToast('La clave personal (Sync ID) no puede tener espacios y debe tener entre 3 y 120 caracteres', 'error');
+        return;
+      }
+      const action = pendingSyncAction;
+      closeSyncIdModal();
+      if (action === 'sync') {
+        enqueueSync(() => doSyncNow({ manual: true, syncId }));
+      } else if (action === 'upload') {
+        enqueueSync(() => doPush({ manual: true, syncId }));
+      } else if (action === 'download') {
+        confirmDownloadFromCloud(syncId);
+      }
+    }
+
+    function syncNow() {
+      askSyncId('sync');
     }
 
     function uploadLocalToCloud() {
-      const cfg = loadSupabaseConfig();
-      if (!isSupabaseConfigured(cfg)) {
-        showToast('Configura primero tu proyecto de Supabase', 'info');
-        setSyncStatus('unconfigured');
-        return Promise.resolve(false);
-      }
-      return enqueueSync(() => doPush({ manual: true }));
+      askSyncId('upload');
     }
 
-    function confirmDownloadFromCloud() {
-      const cfg = loadSupabaseConfig();
-      if (!isSupabaseConfigured(cfg)) {
-        showToast('Configura primero tu proyecto de Supabase', 'info');
-        setSyncStatus('unconfigured');
+    function confirmDownloadFromCloud(syncId) {
+      if (!syncId) {
+        askSyncId('download');
         return;
       }
       openCustomModal({
         title: '¿Descargar datos de la nube?',
-        message: `Se reemplazarán los datos guardados en este dispositivo por los de la nube (Sync ID: "${cfg.syncId}"). Si tienes cambios locales sin subir, se perderán. Te recomendamos exportar un respaldo JSON antes.`,
+        message: `Se reemplazarán los datos guardados en este dispositivo por los de la nube (Sync ID: "${syncId}"). Si tienes cambios locales sin subir, se perderán. Te recomendamos exportar un respaldo JSON antes.`,
         confirmText: 'Sí, descargar',
         cancelText: 'Cancelar',
         onConfirm: () => {
-          enqueueSync(() => doPull({ manual: true }));
-        }
-      });
-    }
-
-    function handleSupabaseConnect(e) {
-      if (e) e.preventDefault();
-      const urlInput = document.getElementById('supabaseUrl');
-      const keyInput = document.getElementById('supabaseAnonKey');
-      const idInput = document.getElementById('supabaseSyncId');
-      const rawUrl = (urlInput ? urlInput.value : '').trim();
-      const anonKey = (keyInput ? keyInput.value : '').trim();
-      const syncId = (idInput ? idInput.value : '').trim();
-
-      if (!rawUrl || !anonKey || !syncId) {
-        showToast('Completa la URL, la key y el código de sincronización', 'error');
-        return;
-      }
-
-      let normalizedUrl = '';
-      try {
-        const parsedUrl = new URL(rawUrl);
-        if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') throw new Error('Protocolo inválido');
-        normalizedUrl = rawUrl.replace(/\/+$/, '');
-      } catch (err) {
-        showToast('La URL de Supabase no es válida (ej: https://tuproyecto.supabase.co)', 'error');
-        return;
-      }
-
-      if (/\s/.test(syncId) || syncId.length < 3 || syncId.length > 120) {
-        showToast('El código de sincronización no puede tener espacios y debe tener entre 3 y 120 caracteres', 'error');
-        return;
-      }
-
-      const prev = loadSupabaseConfig();
-      const scopeChanged = prev.url !== normalizedUrl || prev.syncId !== syncId;
-      const newConfig = { url: normalizedUrl, anonKey, syncId };
-      try {
-        localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify(newConfig));
-      } catch (err) {
-        showToast('No se pudo guardar la configuración en este navegador', 'error');
-        return;
-      }
-
-      // Forzar la recreación del cliente con las nuevas credenciales.
-      supabaseClient = null;
-      supabaseClientSignature = '';
-
-      if (scopeChanged) {
-        // Proyecto o Sync ID distinto: se reinicia el seguimiento remoto.
-        syncMeta = {
-          ...loadSyncMeta(),
-          syncId,
-          lastRemoteUpdatedAt: null,
-          lastSyncedAt: null,
-        };
-      } else {
-        syncMeta.syncId = syncId;
-      }
-      saveSyncMeta();
-
-      if (urlInput) urlInput.value = normalizedUrl;
-      if (idInput) idInput.value = syncId;
-      syncUiReady = true;
-      setSyncStatus('manual', 'Configuración guardada. La sincronización es manual: usa "Sincronizar ahora", "Subir datos locales" o "Descargar de la nube" cuando lo necesites.');
-      updateSyncLastLabel();
-      showToast('Configuración guardada. La sincronización es manual.');
-    }
-
-    function clearSupabaseConfig() {
-      openCustomModal({
-        title: '¿Limpiar configuración de Supabase?',
-        message: 'Se borrarán solo la URL, la key y el Sync ID guardados en este navegador. Tus datos locales no se eliminan.',
-        confirmText: 'Sí, limpiar',
-        cancelText: 'Cancelar',
-        onConfirm: () => {
-          try {
-            localStorage.removeItem(SUPABASE_CONFIG_KEY);
-          } catch (e) {
-            // Si no se puede limpiar localStorage, se limpian los campos visibles.
-          }
-          supabaseClient = null;
-          supabaseClientSignature = '';
-          syncMeta = {
-            ...loadSyncMeta(),
-            syncId: '',
-            lastRemoteUpdatedAt: null,
-            lastSyncedAt: null,
-          };
-          saveSyncMeta();
-          const urlInput = document.getElementById('supabaseUrl');
-          const keyInput = document.getElementById('supabaseAnonKey');
-          const idInput = document.getElementById('supabaseSyncId');
-          if (urlInput) urlInput.value = '';
-          if (keyInput) keyInput.value = '';
-          if (idInput) idInput.value = '';
-          setSyncStatus('unconfigured');
-          updateSyncLastLabel();
-          showToast('Configuración de Supabase eliminada', 'info');
+          enqueueSync(() => doPull({ manual: true, syncId }));
         }
       });
     }
@@ -4020,29 +3876,16 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
     }
 
     function initSupabaseSync() {
-      const cfg = loadSupabaseConfig();
-      const urlInput = document.getElementById('supabaseUrl');
-      const keyInput = document.getElementById('supabaseAnonKey');
-      const idInput = document.getElementById('supabaseSyncId');
-      if (urlInput) urlInput.value = cfg.url || '';
-      if (keyInput) keyInput.value = cfg.anonKey || '';
-      if (idInput) idInput.value = cfg.syncId || '';
       syncUiReady = true;
 
       // Sin listeners de reconexión ni sincronización al inicio: todo es manual.
-      if (!isSupabaseConfigured(cfg)) {
-        setSyncStatus('unconfigured');
-        updateSyncLastLabel();
-        return;
-      }
-
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         setSyncStatus('offline');
         updateSyncLastLabel();
         return;
       }
 
-      setSyncStatus('manual', 'Sincronización manual: usa los botones para subir o descargar tus datos.');
+      setSyncStatus('manual');
       updateSyncLastLabel();
     }
 
@@ -4386,7 +4229,7 @@ create policy "mi_contabilidad_update" on public.mi_contabilidad_state
       document.getElementById('debtDate').value = today;
       openTab('resumen');
 
-      // Cargar configuración de Supabase en Ajustes, sin sincronizar automáticamente.
+      // Estado inicial de la sincronización manual, sin sincronizar automáticamente.
       initSupabaseSync();
 
       // Estado inicial del botón de instalación PWA.
