@@ -166,11 +166,11 @@
             </div>
             <p class="text-sm text-slate-400 font-medium">¿Cuánto tengo?</p>
             <h2 id="kpiDeboTener" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-1">$ 0</h2>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Saldo base + Ingresos del mes - Gastos del mes (sin ahorro ni por cobrar).</p>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Saldo anterior + Ingresos del mes - Gastos del mes (sin ahorro ni por cobrar).</p>
           </div>
           <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full lg:w-auto lg:min-w-[360px]">
             <div class="bg-[#0B0F17]/70 border border-[#1F2A3C] rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">Saldo base</p>
+              <p class="text-[10px] text-slate-400">Saldo anterior</p>
               <p id="kpiBaseBalance" class="text-xs sm:text-sm font-bold text-white mt-1 break-words">$ 0</p>
             </div>
             <div class="bg-[#0B0F17]/70 border border-[#1F2A3C] rounded-2xl p-3">
@@ -1683,6 +1683,28 @@
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     }
 
+    function getItemMonth(item) {
+      const ym = String((item && item.date) || '').trim().slice(0, 7);
+      return isValidMonth(ym) ? ym : '';
+    }
+
+    function getCarryOverBalance(month = selectedMonth) {
+      const base = Number(state.baseBalance) || 0;
+      if (!isValidMonth(month)) return base;
+
+      const previousIncomes = (state.incomes || []).reduce((sum, item) => {
+        const ym = getItemMonth(item);
+        return (ym && ym < month) ? sum + (Number(item.amount) || 0) : sum;
+      }, 0);
+
+      const previousExpenses = (state.expenses || []).reduce((sum, item) => {
+        const ym = getItemMonth(item);
+        return (ym && ym < month) ? sum + (Number(item.amount) || 0) : sum;
+      }, 0);
+
+      return base + previousIncomes - previousExpenses;
+    }
+
     function getTotalSavings() {
       return state.savings.reduce((sum, acc) => sum + (Number(acc.amount) || 0), 0);
     }
@@ -1770,8 +1792,9 @@
       const pendingDebts = (state.debts || []).filter(d => getDebtRemaining(d) > 0);
       const totalPendingDebts = getPendingDebtsTotal();
 
-      // ¿Cuánto tengo? = Saldo base + Ingresos del mes - Gastos del mes
-      const cuantoTengo = (Number(state.baseBalance) || 0) + totalIncomesMonth - totalExpensesMonth;
+      // ¿Cuánto tengo? = Saldo anterior (arrastrado) + Ingresos del mes - Gastos del mes
+      const saldoAnterior = getCarryOverBalance(selectedMonth);
+      const cuantoTengo = saldoAnterior + totalIncomesMonth - totalExpensesMonth;
       const patrimonioTotal = cuantoTengo + totalSavings + totalPendingDebts;
 
       const isCompletelyEmpty = state.expenses.length === 0
@@ -1784,7 +1807,7 @@
       if (banner) banner.classList.toggle('hidden', !isCompletelyEmpty);
 
       document.getElementById('kpiDeboTener').textContent = formatCOP(cuantoTengo);
-      document.getElementById('kpiBaseBalance').textContent = formatCOP(state.baseBalance);
+      document.getElementById('kpiBaseBalance').textContent = formatCOP(saldoAnterior);
       document.getElementById('kpiIngresosMes').textContent = formatCOP(totalIncomesMonth);
       document.getElementById('kpiGastosResumen').textContent = formatCOP(totalExpensesMonth);
       document.getElementById('kpiAhorrado').textContent = formatCOP(totalSavings);
